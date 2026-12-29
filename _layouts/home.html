@@ -21,3 +21,10 @@ layout: default
 <span>Pagina {{ paginator.page }} di {{ paginator.total_pages }}</span>
 </nav>
 {% endif %}
+
+{% if paginator.page == 1 %}
+<section class="masto" data-istanza="livellosegreto.it" data-utente="lucapicard" data-dal="2026-12-29T00:00:00+01:00" data-blog="{{ site.url | remove: 'https://' }}" aria-labelledby="masto-titolo" hidden>
+<div class="head"><h2 id="masto-titolo">Da Mastodon</h2></div>
+</section>
+<script src="{{ '/assets/js/mastodon.js' | relative_url }}" defer></script>
+{% endif %}

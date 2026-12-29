@@ -10,6 +10,7 @@ Aggiornato al 29 dicembre 2026.
 - Mostrare il codice un file alla volta, spiegando in parole semplici a che cosa serve.
 - Non modificare il testo dei post. Indirizzi dei post, `/about/` e `/feed.xml` non devono cambiare.
 - HTML e CSS semplici: niente framework, niente JavaScript per l'aspetto.
+- JavaScript è ammesso solo per la sezione "Da Mastodon", senza librerie.
 
 ## Pubblicazione
 
@@ -33,6 +34,11 @@ bundle exec jekyll serve
 - `_layouts/`: `default`, `home`, `post`, `page`.
 - `_includes/`: intestazione, menu, piè di pagina, computer a pixel, date in italiano,
   minuti di lettura, riassunto.
+- `assets/js/mastodon.js`: sezione "Da Mastodon" nella prima pagina della home, sotto gli articoli.
+  Ultimi 3 post pubblici di lucapicard su livellosegreto.it dal 29 dicembre 2026; esclude
+  risposte, condivisioni, post che iniziano con @ o che linkano il blog. Con un avviso sul
+  contenuto mostra solo avviso e link. Testo inserito sempre come testo semplice, mai HTML.
+  Se non c'è nulla o Mastodon non risponde, la sezione non compare.
 - `assets/css/luke.css`: unico foglio di stile, colori come variabili in cima.
 - `assets/fonts/`: woff2 e licenze. Sixtyfour (nome del blog), Jersey 10 (titoli, date, menu),
   Lexend 400 e 700 (testo).
@@ -52,7 +58,11 @@ bundle exec jekyll serve
 - Sotto i 980px il riquadro "Lettura" va sopra il testo; sotto i 760px cambia la cornice.
 - Testo a 17px, interlinea 1.65. Lexend non ha il corsivo: lo simula il browser.
 - Colonna di testo a 36em, scelta da Luca: circa 73 caratteri per riga, al massimo 82.
-- Restano entrambi i link Mastodon con `rel="me"`.
+- Un solo account Mastodon, livellosegreto.it, con `rel="me"`.
+- Sfondo da tubo catodico (`body::before`: righe e alone di fosforo). Le irregolarità delle
+  righe sui diversi schermi sono volute. In stampa niente sfondo, testo scuro su bianco.
+- L'unica animazione del sito è il cursore dopo il nome del blog: in home lampeggia sempre,
+  altrove 5 volte; fermo con "riduci movimento".
 - Nessun logo o marchio di Star Trek: il disegno è originale.
 - `minima` è stato rimosso, con `/assets/main.css` e le sue icone.
 
@@ -66,3 +76,5 @@ bundle exec jekyll serve
 ## Ancora aperto
 
 - LinkedIn: manca `linkedin_username` in `_config.yml`, quindi il link non compare.
+- Annuncio automatico degli articoli su Mastodon.
+- Pulsante "Commenta su Mastodon".
