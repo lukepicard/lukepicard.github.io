@@ -46,7 +46,9 @@ bundle exec jekyll serve
 - `assets/css/luke.css`: unico foglio di stile, colori come variabili in cima.
 - `assets/fonts/`: woff2 e licenze. Sixtyfour (nome del blog), Jersey 10 (titoli, date, menu),
   Lexend 400 e 700 (testo).
-- `index.html` (deve restare HTML, lo richiede la paginazione), `archivio.html`, `about.markdown`, `404.html`.
+- `index.html` (deve restare HTML, lo richiede la paginazione), `archivio.html`, `about.markdown`.
+- `404.html`: pagina completa, senza layout (`layout: null`); il suo stile è in fondo a `luke.css`
+  (classe `.spento`) e il colore del tema del browser viene da `theme_color`.
 
 ## Scrivere un post
 
@@ -70,6 +72,8 @@ bundle exec jekyll serve
   altrove 5 volte) e il videogioco nel monitor, una volta sola a ogni apertura della home.
   Con "riduci movimento" sono ferme entrambe.
 - Computer e favicon sono disegni originali, senza marchi.
+- La 404 è volutamente diversa dal resto del sito: schermo nero, scritta viola al centro, righe
+  sopra al testo, senza cornice, menu né piè di pagina. Non va uniformata.
 - Nessun logo o marchio di Star Trek: il disegno è originale.
 - `minima` è stato rimosso, con `/assets/main.css` e le sue icone.
 
