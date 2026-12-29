@@ -1,4 +1,4 @@
 {%- comment -%} Minuti di lettura: 200 parole al minuto, arrotondati per eccesso. {%- endcomment -%}
 {%- assign parole = include.testo | strip_html | number_of_words -%}
 {%- assign minuti = parole | plus: 199 | divided_by: 200 | at_least: 1 -%}
-{{ minuti }} {% if minuti == 1 %}minuto{% else %}minuti{% endif -%}
+{{ minuti }}&nbsp;{% if minuti == 1 %}minuto{% else %}minuti{% endif -%}
