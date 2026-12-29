@@ -1,0 +1,68 @@
+# Luke (B)Log: appunti per riprendere il lavoro
+
+Blog personale di Luca, in italiano. Jekyll su GitHub Pages, https://lukepicard.github.io.
+Aggiornato al 29 dicembre 2026.
+
+## Come si lavora
+
+- Lavorare su un ramo, mai direttamente su `main`: ogni modifica a `main` pubblica il sito.
+- Aprire una pull request e unirla solo dopo l'ok di Luca; poi controllare l'action e il sito.
+- Mostrare il codice un file alla volta, spiegando in parole semplici a che cosa serve.
+- Non modificare il testo dei post. Indirizzi dei post, `/about/` e `/feed.xml` non devono cambiare.
+- HTML e CSS semplici: niente framework, niente JavaScript per l'aspetto.
+
+## Pubblicazione
+
+- Compilazione standard "pages build and deployment" da `main`, senza un workflow nel repository.
+- GitHub usa `github-pages` 232 (Jekyll 3.10): il `Gemfile` deve avere lo stesso numero, vedi
+  https://github.com/actions/jekyll-build-pages/blob/main/Gemfile
+- `Gemfile.lock` non va nel repository: chiede versioni che GitHub non ha e fa comparire un avviso.
+- Solo i plugin supportati da GitHub Pages. In uso: `jekyll-feed`, `jekyll-paginate`, `jekyll-seo-tag`.
+- L'avviso su Node.js 20 nell'action dipende da GitHub.
+
+Anteprima locale:
+
+```bash
+bundle install
+bundle exec jekyll serve
+```
+
+## Dove stanno le cose
+
+- `_config.yml`: titolo, sottotitolo, `url`, `author`, profili social, 5 post per pagina.
+- `_layouts/`: `default`, `home`, `post`, `page`.
+- `_includes/`: intestazione, menu, piè di pagina, computer a pixel, date in italiano,
+  minuti di lettura, riassunto.
+- `assets/css/luke.css`: unico foglio di stile, colori come variabili in cima.
+- `assets/fonts/`: woff2 e licenze. Sixtyfour (nome del blog), Jersey 10 (titoli, date, menu),
+  Lexend 400 e 700 (testo).
+- `index.html` (deve restare HTML, lo richiede la paginazione), `archivio.html`, `about.markdown`, `404.html`.
+
+## Scrivere un post
+
+- `ai: true` nell'intestazione mostra "Scritto con l'aiuto di Claude". Lo decide Luca.
+- `description:` sostituisce il riassunto in home (di norma il primo paragrafo di testo).
+- `tags:` compaiono come "Temi" (testo semplice, non ci sono pagine per tema).
+- Nota in riquadro: `{: .nota}` sulla riga prima del paragrafo.
+
+## Scelte fatte
+
+- La grafica parte da tre file di riferimento forniti da Luca (non sono nel repository).
+- Il nome in home è in Sixtyfour, anche se nel riferimento usciva in Jersey 10.
+- Sotto i 980px il riquadro "Lettura" va sopra il testo; sotto i 760px cambia la cornice.
+- Testo a 17px, interlinea 1.65. Lexend non ha il corsivo: lo simula il browser.
+- Colonna di testo a 36em, scelta da Luca: circa 73 caratteri per riga, al massimo 82.
+- Restano entrambi i link Mastodon con `rel="me"`.
+- Nessun logo o marchio di Star Trek: il disegno è originale.
+- `minima` è stato rimosso, con `/assets/main.css` e le sue icone.
+
+## Controlli prima di unire
+
+- Compilare senza errori con la versione di `github-pages` indicata sopra.
+- Guardare home, un post lungo, Archivio, Chi sono e 404 a 390, 768 e 1280px.
+- Nessuno scorrimento laterale, nessun link interno rotto, contrasto almeno 4,5:1,
+  zone da toccare di almeno 44px nel menu e nei pulsanti.
+
+## Ancora aperto
+
+- LinkedIn: manca `linkedin_username` in `_config.yml`, quindi il link non compare.
