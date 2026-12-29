@@ -21,7 +21,7 @@
 title: Luke (B)Log
 #email: non@example.com
 description: >- # this means to ignore newlines until "baseurl:"
-  Una estensione naturale di tutto ciò che non ci sta su Mastodon
+  Opinioni argomentate e pareri non richiesti
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://lukepicard.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 
@@ -36,8 +36,6 @@ github_username: lukepicard
 mastodon:
   - username: lucapicard
     instance: livellosegreto.it
-  - username: lucapicard
-    instance: sociale.network
 
 # Build settings
 theme: null # la grafica sta in _layouts, _includes e assets
