@@ -46,6 +46,13 @@ plugins:
   - jekyll-paginate
   - jekyll-seo-tag
 
+# File del repository che non devono diventare pagine del sito
+exclude:
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+
 # Cinque post per pagina nella home
 paginate: 5
 paginate_path: "/pagina:num/"
