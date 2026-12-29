@@ -159,8 +159,11 @@ main{padding:20px 0 40px}
 /* Piè di pagina: se i link sono tanti vanno a capo loro, non i bottoncini */
 .foot>div{flex:1 1 320px}
 
+/* Il computer è alto 46 punti su 64 di larghezza: i 2 in più non spostano il titolo */
+.art{margin-block:calc(260px / -64)}
+
 /* Larghezze medie: computer più piccolo, così il cursore non va a capo da solo */
-@container (min-width:761px) and (max-width:1060px){.art{flex-basis:170px;width:170px}}
+@container (min-width:761px) and (max-width:1060px){.art{flex-basis:170px;width:170px;margin-block:calc(170px / -64)}}
 
 /* Schermi medi: il riquadro va sopra il testo, che così non si schiaccia */
 @container (max-width:980px){

@@ -34,6 +34,10 @@ bundle exec jekyll serve
 - `_layouts/`: `default`, `home`, `post`, `page`.
 - `_includes/`: intestazione, menu, piè di pagina, computer a pixel, date in italiano,
   minuti di lettura, riassunto.
+- `_includes/computer.html`: SVG del computer con il videogioco. Il suo stile sta apposta lì
+  dentro (blocco `<style>`) e non in `luke.css`.
+- `assets/icone/`: favicon (SVG, PNG 32px di riserva) e icona per la schermata Home (180px),
+  collegate in `_includes/head.html`.
 - `assets/js/mastodon.js`: sezione "Da Mastodon" nella prima pagina della home, sotto gli articoli.
   Ultimi 3 post pubblici di lucapicard su livellosegreto.it dal 29 dicembre 2026; esclude
   risposte, condivisioni, post che iniziano con @ o che linkano il blog. Con un avviso sul
@@ -62,8 +66,10 @@ bundle exec jekyll serve
 - Sfondo da tubo catodico (`body::before`: righe e alone di fosforo). Le irregolarità delle
   righe sui diversi schermi sono volute. Le stesse righe stanno su cornice, menu e cursore
   (lì scorrono con la pagina, ed è voluto). In stampa niente sfondo, testo scuro su bianco.
-- L'unica animazione del sito è il cursore dopo il nome del blog: in home lampeggia sempre,
-  altrove 5 volte; fermo con "riduci movimento".
+- Le animazioni del sito sono due: il cursore dopo il nome del blog (in home lampeggia sempre,
+  altrove 5 volte) e il videogioco nel monitor, una volta sola a ogni apertura della home.
+  Con "riduci movimento" sono ferme entrambe.
+- Computer e favicon sono disegni originali, senza marchi.
 - Nessun logo o marchio di Star Trek: il disegno è originale.
 - `minima` è stato rimosso, con `/assets/main.css` e le sue icone.
 
