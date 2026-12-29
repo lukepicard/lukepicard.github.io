@@ -23,10 +23,10 @@ title: Luke (B)Log
 description: >- # this means to ignore newlines until "baseurl:"
   Una estensione naturale di tutto ciò che non ci sta su Mastodon
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://lukepicard.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 
 lang: it
-autore: Luca
+author: Luca
 
 # Link nel piè di pagina: togli il # e scrivi il tuo nome utente.
 # Se una riga resta commentata, il link non compare.

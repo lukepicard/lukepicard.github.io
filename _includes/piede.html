@@ -3,7 +3,7 @@
 <div class="bar" aria-hidden="true"><i class="o"></i><i></i><i class="y"></i><i class="end"></i></div>
 <div class="foot">
 <div>
-<p>© {{ site.time | date: "%Y" }} {{ site.autore | escape }}</p>
+<p>© {{ site.time | date: "%Y" }} {{ site.author | escape }}</p>
 <p>
 {%- if site.github_username %}<a href="https://github.com/{{ site.github_username | cgi_escape }}">GitHub</a>{% endif -%}
 {%- if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username | cgi_escape }}">LinkedIn</a>{% endif -%}
