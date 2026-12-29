@@ -232,3 +232,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   body::before,.page .logo::after{display:none}
   .page,.page *:not(svg *){color:#000!important;background:transparent!important}
 }
+
+/* Pagina 404: schermo nero, scritta viola, righe sopra al testo */
+.spento{background:#000;color:#C86BFF}
+.spento::before{background:none}
+.spento::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(rgba(0,0,0,.38) 0 1px,rgba(200,107,255,.045) 1px 3px)}
+.spento main{box-sizing:border-box;min-height:100%;display:grid;place-content:center;gap:.35em;padding:24px;text-align:center;font:400 clamp(32px,5vw,54px)/1.1 var(--pixel)}
+.spento h1,.spento p{margin:0;font:inherit;text-wrap:balance}
+.spento a{display:inline-block;padding:.15em;color:#F3C4FF;font-weight:700;text-underline-offset:.15em}
+.spento a:hover{color:var(--giallo)}
+.spento a:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
+@media print{.spento::after{display:none}.spento,.spento a{color:#000}}

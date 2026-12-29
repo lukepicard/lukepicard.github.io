@@ -1,7 +1,17 @@
 ---
-layout: page
+layout: null
 title: Pagina non trovata
 permalink: /404.html
+theme_color: "#000000"
 ---
-<p class="lead">Errore 404: questa pagina non c'è, o ha cambiato posto.</p>
-<p><a href="{{ '/' | relative_url }}">Torna alla home</a></p>
+<!doctype html>
+<html lang="it">
+{% include head.html %}
+<body class="spento">
+<main>
+<h1>La pagina non esiste.</h1>
+<p>Puoi spegnere il PC e andare a dormire.</p>
+<p>Oppure tornare in <a href="{{ '/' | relative_url }}">home</a></p>
+</main>
+</body>
+</html>
