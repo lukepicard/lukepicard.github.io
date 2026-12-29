@@ -5,8 +5,10 @@ source "https://rubygems.org"
 #     bundle install
 #     bundle exec jekyll serve
 #
-# Per aggiornarle: bundle update github-pages
-gem "github-pages", group: :jekyll_plugins
+# Il numero va tenuto uguale a quello usato da GitHub:
+# https://github.com/actions/jekyll-build-pages/blob/main/Gemfile
+# Gemfile.lock non sta nel repository: chiederebbe versioni che GitHub non ha.
+gem "github-pages", "= 232", group: :jekyll_plugins
 
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
 # and associated library.
