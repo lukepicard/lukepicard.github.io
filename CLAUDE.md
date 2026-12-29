@@ -60,7 +60,8 @@ bundle exec jekyll serve
 - Colonna di testo a 36em, scelta da Luca: circa 73 caratteri per riga, al massimo 82.
 - Un solo account Mastodon, livellosegreto.it, con `rel="me"`.
 - Sfondo da tubo catodico (`body::before`: righe e alone di fosforo). Le irregolarità delle
-  righe sui diversi schermi sono volute. In stampa niente sfondo, testo scuro su bianco.
+  righe sui diversi schermi sono volute. Le stesse righe stanno su cornice, menu e cursore
+  (lì scorrono con la pagina, ed è voluto). In stampa niente sfondo, testo scuro su bianco.
 - L'unica animazione del sito è il cursore dopo il nome del blog: in home lampeggia sempre,
   altrove 5 volte; fermo con "riduci movimento".
 - Nessun logo o marchio di Star Trek: il disegno è originale.
