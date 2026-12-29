@@ -1,0 +1,23 @@
+{%- assign home = false -%}
+{%- if page.layout == "home" -%}{%- assign home = true -%}{%- endif -%}
+{%- if home -%}{%- assign etichetta = "Home" -%}
+{%- elsif page.layout == "post" -%}{%- assign etichetta = "Post" -%}
+{%- elsif page.url == "/archivio/" -%}{%- assign etichetta = "Archivio" -%}
+{%- elsif page.url == "/about/" -%}{%- assign etichetta = "Chi sono" -%}
+{%- elsif page.url == "/404.html" -%}{%- assign etichetta = "404" -%}
+{%- else -%}{%- assign etichetta = "Pagina" -%}{%- endif -%}
+<header class="cap top{% unless home %} small{% endunless %}">
+<div class="elbow" aria-hidden="true"></div>
+<div class="bar" aria-hidden="true"><i></i><i class="o"></i><b>{{ etichetta }}</b><i class="y"></i><i class="end"></i></div>
+<div class="mast">
+{%- if home %}
+<div>
+<h1 class="logo">Luke <span>(B)</span>Log</h1>
+<p class="tag">{{ site.description | strip | escape }}</p>
+</div>
+{% include computer.html %}
+{%- else %}
+<p class="logo"><a href="{{ '/' | relative_url }}">Luke <span>(B)</span>Log</a></p>
+{%- endif %}
+</div>
+</header>

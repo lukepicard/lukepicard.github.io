@@ -1,0 +1,9 @@
+{%- comment -%} Data in italiano. include.formato: "corta" (home), "breve" (archivio) o niente (post). {%- endcomment -%}
+{%- assign mesi = "gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre" | split: "," -%}
+{%- assign indice = include.data | date: "%-m" | minus: 1 -%}
+{%- assign mese = mesi[indice] -%}
+{%- assign giorno = include.data | date: "%-d" -%}
+{%- assign anno = include.data | date: "%Y" -%}
+{%- if include.formato == "corta" -%}<b>{{ giorno }}</b> {{ mese | slice: 0, 3 }} {{ anno }}
+{%- elsif include.formato == "breve" -%}{{ giorno }} {{ mese | slice: 0, 3 }}
+{%- else -%}{{ giorno }} {{ mese }} {{ anno }}{%- endif -%}

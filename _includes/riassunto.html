@@ -1,0 +1,18 @@
+{%- comment -%}
+Riassunto per la home: se il post ha "description:" nell'intestazione usa quella,
+altrimenti il primo paragrafo con almeno 20 caratteri (salta immagini e "Pubblicato in origine...").
+{%- endcomment -%}
+{%- assign riassunto = include.post.description -%}
+{%- unless riassunto -%}
+  {%- assign pezzi = include.post.content | split: "</p>" -%}
+  {%- for pezzo in pezzi -%}
+    {%- assign testo = pezzo | strip_html | normalize_whitespace | strip -%}
+    {%- if testo.size >= 20 -%}
+      {%- unless testo contains "Pubblicato in origine" -%}
+        {%- assign riassunto = testo -%}
+        {%- break -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endunless -%}
+{{- riassunto | truncatewords: 30, "…" | replace: ".…", "…" -}}

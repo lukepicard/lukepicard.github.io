@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | default: 'it' }}">
+{% include head.html %}
+<body>
+<div class="page">
+<div class="frame">
+{% include intestazione.html %}
+{% include menu.html %}
+<main>
+{{ content }}
+</main>
+{% include piede.html %}
+</div>
+</div>
+</body>
+</html>

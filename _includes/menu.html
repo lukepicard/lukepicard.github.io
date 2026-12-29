@@ -1,0 +1,11 @@
+<div class="side">
+<nav class="menu" aria-label="Menu principale">
+<ul>
+<li><a href="{{ '/' | relative_url }}"{% if page.layout == "home" %} aria-current="page"{% endif %}>Home</a></li>
+<li><a href="{{ '/archivio/' | relative_url }}"{% if page.url == "/archivio/" %} aria-current="page"{% endif %}>Archivio</a></li>
+<li><a href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>Chi sono</a></li>
+<li><a href="{{ '/feed.xml' | relative_url }}">Feed RSS</a></li>
+</ul>
+</nav>
+<div class="fill" aria-hidden="true"></div>
+</div>
