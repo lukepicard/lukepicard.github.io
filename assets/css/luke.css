@@ -70,7 +70,7 @@ main{padding:20px 0 40px}
 .post h3{margin:0;font-size:38px;line-height:1}
 .page .post h3 a{color:var(--testo);text-decoration:none}
 .page .post h3 a:hover{color:var(--giallo);text-decoration:underline}
-.post p{margin:10px 0 0;max-width:32em}
+.post p{margin:10px 0 0;max-width:36em}
 .post .meta{font-size:16px;color:var(--lavanda)}
 .pager{display:flex;flex-wrap:wrap;gap:var(--g);margin-top:8px}
 .page .pager a,.pager span{display:flex;align-items:center;min-height:48px;padding:4px 18px;font:400 30px/1.1 var(--pixel);text-decoration:none;background:var(--lavanda);color:var(--notte)}
@@ -108,7 +108,7 @@ main{padding:20px 0 40px}
 .badges li:nth-child(2){background:var(--arancio);color:var(--notte)}
 
 /* ---- Aggiunte: quello che nei riferimenti non c'era ---- */
-.text{max-width:32em;overflow-wrap:break-word}
+.text{max-width:36em;overflow-wrap:break-word}
 .single.solo{grid-template-columns:minmax(0,1fr)}
 .text h1{margin:1.3em 0 .4em;font-size:48px;line-height:1;color:var(--giallo)}
 .text h3{margin:1.2em 0 .4em;font-size:34px;line-height:1.05;color:var(--testo)}
