@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<div class="head"><h2>{% if paginator.previous_page %}Post meno recenti{% else %}Ultimi post{% endif %}</h2></div>
+
+{% for post in paginator.posts %}
+<article class="post">
+<time class="date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{% include data.html data=post.date formato="corta" %}</time>
+<div>
+<h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+<p>{% include riassunto.html post=post %}</p>
+<p class="meta">{% if post.tags.size > 0 %}{{ post.tags | join: ", " | escape }} · {% endif %}{% include minuti.html testo=post.content %}</p>
+</div>
+</article>
+{% endfor %}
+
+{% if paginator.total_pages > 1 %}
+<nav class="pager" aria-label="Pagine">
+{%- if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">Post più recenti</a>{% endif -%}
+{%- if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">Post più vecchi</a>{% endif -%}
+<span>Pagina {{ paginator.page }} di {{ paginator.total_pages }}</span>
+</nav>
+{% endif %}

@@ -1,0 +1,203 @@
+/* Luke (B)Log: un solo foglio di stile, condiviso da home e articolo */
+
+/* Caratteri ospitati nel repository (licenze OFL in assets/fonts) */
+@font-face{font-family:"Jersey 10";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/jersey-10-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+16A-17E, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3}
+@font-face{font-family:"Jersey 10";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/jersey-10-latin-400-normal.woff2) format("woff2");unicode-range:U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B0, U+B4, U+B6-B8, U+BA-BB, U+BF-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212}
+@font-face{font-family:"Sixtyfour";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/sixtyfour-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0, U+D, U+20, U+A0, U+17F, U+192, U+2020}
+@font-face{font-family:"Sixtyfour";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/sixtyfour-latin-400-normal.woff2) format("woff2");unicode-range:U+0, U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-12F, U+136-137, U+13B-13E, U+141-148, U+150-151, U+154-155, U+158-15B, U+15E-165, U+16A-16B, U+16E-173, U+178-17E, U+192, U+218-21B, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+2020, U+2113}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");unicode-range:U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-12F, U+136-137, U+13B-13E, U+141-148, U+150-151, U+154-155, U+158-15B, U+15E-165, U+16A-16B, U+16E-173, U+178-17E, U+192, U+218-21B, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+2020, U+2113}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2");unicode-range:U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-12F, U+136-137, U+13B-13E, U+141-148, U+150-151, U+154-155, U+158-15B, U+15E-165, U+16A-16B, U+16E-173, U+178-17E, U+192, U+218-21B, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+2020, U+2113}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");unicode-range:U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:italic;font-weight:700;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-ext-700-italic.woff2) format("woff2");unicode-range:U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-12F, U+136-137, U+13B-13E, U+141-148, U+150-151, U+154-155, U+158-15B, U+15E-165, U+16A-16B, U+16E-173, U+178-17E, U+192, U+218-21B, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+2020, U+2113}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:italic;font-weight:700;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-700-italic.woff2) format("woff2");unicode-range:U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215}
+
+/* Tavolozza e caratteri */
+:root{--blu:#15176A;--notte:#0D0F4A;--testo:#C6CEFF;--lavanda:#A3AEFB;--giallo:#FFE76A;--arancio:#F29A3C;--ciano:#7FE3F2;--ombra:#3A40A6;
+  --pixel:"Jersey 10","Atkinson Hyperlegible",Verdana,sans-serif;--logo:"Sixtyfour","Courier New",monospace;--corpo:"Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;}
+html,body{height:100%}
+body{margin:0;background:var(--blu)}
+.page{
+  container-type:inline-size;min-height:100%;background:var(--blu) repeating-linear-gradient(transparent 0 3px,rgba(5,6,50,.16) 3px 4px);color:var(--testo);font:18px/1.6 var(--corpo)}
+.page *{box-sizing:border-box;min-width:0}
+.page a{color:var(--ciano);text-underline-offset:4px}
+.page a:hover{color:var(--giallo)}
+.page a:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
+
+/* Cornice: --s larghezza del fianco, --b spessore delle barre */
+.frame{--s:200px;--b:32px;--g:6px;--in:36px;max-width:1200px;margin:0 auto;padding:24px;display:grid;grid-template-columns:var(--s) minmax(0,1fr);column-gap:var(--in);row-gap:var(--g)}
+.cap{grid-column:1/-1;position:relative;padding-left:calc(var(--s) + var(--in))}
+.cap.top{padding-top:calc(var(--b) + 28px);padding-bottom:36px}
+.cap.bot{padding-bottom:calc(var(--b) + 28px);padding-top:28px}
+.elbow{position:absolute;left:0;top:0;bottom:0;width:calc(var(--s) + 72px);background:var(--lavanda);
+  clip-path:polygon(0 32px,8px 32px,8px 16px,16px 16px,16px 8px,32px 8px,32px 0,100% 0,100% var(--b),calc(var(--s) + 32px) var(--b),calc(var(--s) + 32px) calc(var(--b) + 8px),calc(var(--s) + 16px) calc(var(--b) + 8px),calc(var(--s) + 16px) calc(var(--b) + 16px),calc(var(--s) + 8px) calc(var(--b) + 16px),calc(var(--s) + 8px) calc(var(--b) + 32px),var(--s) calc(var(--b) + 32px),var(--s) 100%,0 100%)}
+.bot .elbow{transform:scaleY(-1)}
+.bar{position:absolute;top:0;left:calc(var(--s) + 72px + var(--g));right:0;height:var(--b);display:flex;gap:var(--g);align-items:stretch}
+.bot .bar{top:auto;bottom:0}
+.bar i{background:var(--lavanda);flex:1}
+.bar .o{background:var(--arancio);flex:0 0 18%}
+.bar .y{background:var(--giallo);flex:0 0 28px}
+.bar .end{background:var(--ciano);flex:0 0 56px;clip-path:polygon(0 0,calc(100% - 16px) 0,calc(100% - 16px) 4px,calc(100% - 8px) 4px,calc(100% - 8px) 8px,calc(100% - 4px) 8px,calc(100% - 4px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 4px) calc(100% - 12px),calc(100% - 4px) calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) calc(100% - 4px),calc(100% - 16px) calc(100% - 4px),calc(100% - 16px) 100%,0 100%)}
+.bar b{font:400 30px/var(--b) var(--pixel);color:var(--giallo);padding:0 8px;white-space:nowrap}
+
+/* Intestazione */
+.mast{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.logo{margin:0;font:400 40px/1.15 var(--logo);color:var(--testo)}
+.page .logo a{color:inherit;text-decoration:none}
+.logo span{color:var(--giallo)}
+.tag{margin:14px 0 0;max-width:44ch;text-wrap:balance}
+.art{flex:0 0 260px;width:260px;height:auto;display:block}
+.small .logo{font-size:28px}
+.small .art{flex-basis:120px;width:120px}
+.cap.small{padding-bottom:28px}
+
+/* Menu a blocchi */
+.side{display:flex;flex-direction:column;gap:var(--g)}
+.menu ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--g)}
+.page .menu a{display:flex;align-items:flex-end;justify-content:flex-end;min-height:56px;padding:6px 12px;background:var(--lavanda);color:var(--notte);font:400 30px/1 var(--pixel);text-decoration:none}
+.page .menu li:nth-child(even) a{background:var(--testo)}
+.page .menu li:last-child a{background:var(--arancio)}
+.page .menu a[aria-current],.page .menu a:hover{background:var(--giallo);color:var(--notte)}
+.fill{flex:1;min-height:40px;background:var(--ombra)}
+
+/* Elenco dei post */
+main{padding:20px 0 40px}
+.page h1,.page h2,.page h3{font-family:var(--pixel);font-weight:400;text-wrap:balance}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-bottom:12px}
+.head h2{margin:0;font-size:46px;line-height:1.1;color:var(--giallo)}
+.head p{margin:0;font-size:16px;color:var(--lavanda)}
+.post{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 24px;padding:28px 0;background:repeating-linear-gradient(90deg,var(--lavanda) 0 4px,transparent 4px 8px) top/100% 4px no-repeat}
+.date{font:400 30px/1.1 var(--pixel);color:var(--arancio)}
+.date b{display:block;font-weight:400;font-size:72px;line-height:.8;margin-bottom:6px;color:var(--giallo)}
+.post h3{margin:0;font-size:38px;line-height:1}
+.page .post h3 a{color:var(--testo);text-decoration:none}
+.page .post h3 a:hover{color:var(--giallo);text-decoration:underline}
+.post p{margin:10px 0 0;max-width:62ch}
+.post .meta{font-size:16px;color:var(--lavanda)}
+.pager{display:flex;flex-wrap:wrap;gap:var(--g);margin-top:8px}
+.page .pager a,.pager span{display:flex;align-items:center;min-height:48px;padding:4px 18px;font:400 30px/1.1 var(--pixel);text-decoration:none;background:var(--lavanda);color:var(--notte)}
+.page .pager a:hover{background:var(--giallo)}
+.pager span{background:none;color:var(--lavanda);padding-inline:12px}
+
+/* Articolo */
+.single{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:0 40px;align-items:start}
+.title{grid-column:1/-1;margin-bottom:28px;padding-bottom:28px;background:repeating-linear-gradient(90deg,var(--lavanda) 0 4px,transparent 4px 8px) bottom/100% 4px no-repeat}
+.title h1{margin:8px 0 0;font-size:64px;line-height:.95;color:var(--giallo)}
+.text>*{margin:0 0 1.15em}
+.text .lead{font-size:21px;line-height:1.5}
+.text h2{margin:1.3em 0 .4em;font-size:42px;line-height:1;color:var(--giallo)}
+.text li{margin-bottom:.45em;padding-left:4px}
+.text ul{padding-left:22px;list-style:square}
+.text li::marker{color:var(--arancio)}
+.text pre{overflow-x:auto;padding:18px 20px;background:var(--notte);color:var(--testo);font:16px/1.55 ui-monospace,Consolas,"DejaVu Sans Mono",monospace}
+.text pre i{font-style:normal;color:var(--ciano)}
+.text blockquote{margin-inline:0;padding:20px 24px;background:var(--ciano);color:var(--notte);font:400 34px/1.1 var(--pixel)}
+.info{margin:0;font-size:16px;line-height:1.45}
+.info dt{font:400 30px/1.1 var(--pixel);color:var(--arancio)}
+.info dd{margin:2px 0 20px}
+.near{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:var(--g);margin-top:24px}
+.page .near a{padding:16px 18px;background:var(--lavanda);color:var(--notte);text-decoration:none;font:400 30px/1.05 var(--pixel);text-wrap:balance}
+.page .near a+a{background:var(--testo);text-align:right}
+.page .near a:hover{background:var(--giallo)}
+.near small{display:block;margin-bottom:4px;font:16px/1.3 var(--corpo)}
+
+/* Piè di pagina, con i bottoncini in stile web 1.0 */
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;font-size:16px}
+.foot p{margin:0}
+.foot p a{display:inline-block;padding:10px 0;margin-right:16px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.badges li{display:grid;place-items:center;height:44px;padding:0 12px;background:var(--notte);border:3px solid;border-color:var(--testo) var(--ombra) var(--ombra) var(--testo);font:400 26px/1 var(--pixel);color:var(--giallo)}
+.badges li:nth-child(2){background:var(--arancio);color:var(--notte)}
+
+/* ---- Aggiunte: quello che nei riferimenti non c'era ---- */
+.text{max-width:68ch;overflow-wrap:break-word}
+.single.solo{grid-template-columns:minmax(0,1fr)}
+.text h1{margin:1.3em 0 .4em;font-size:48px;line-height:1;color:var(--giallo)}
+.text h3{margin:1.2em 0 .4em;font-size:34px;line-height:1.05;color:var(--testo)}
+.text h4,.text h5,.text h6{margin:1.2em 0 .4em;font-size:28px;line-height:1.1;font-family:var(--pixel);font-weight:400;color:var(--lavanda)}
+.text img,.text video,.text iframe{max-width:100%}
+.text img{height:auto;vertical-align:middle}
+.text ol{padding-left:28px}
+.text li>ul,.text li>ol{margin:.45em 0 0}
+.text li>p{margin:0 0 .6em}
+.text hr{height:4px;border:0;margin:2em 0;background:repeating-linear-gradient(90deg,var(--lavanda) 0 4px,transparent 4px 8px)}
+
+/* Citazioni: i link e il grassetto restano leggibili sul ciano */
+.text blockquote>*{margin:0}
+.text blockquote>*+*{margin-top:.6em}
+.page .text blockquote a{color:var(--notte)}
+.text blockquote strong{font-weight:400}
+
+/* Codice e tabelle: scorrono nel loro riquadro, mai tutta la pagina */
+.text code{padding:1px 5px;background:var(--notte);font:.88em/1.5 ui-monospace,Consolas,"DejaVu Sans Mono",monospace}
+.text pre code{padding:0;background:none;font:inherit}
+.text pre:focus-visible,.text table:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
+.text table{display:block;width:max-content;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:16px}
+.text th,.text td{padding:8px 14px;border:2px solid var(--ombra);text-align:left;overflow-wrap:normal}
+.text th{background:var(--notte);color:var(--giallo);font:400 26px/1.1 var(--pixel)}
+
+/* Note: a piè di pagina (kramdown) e riquadro con {: .nota} */
+.text .nota{padding:16px 20px;background:var(--notte);border-left:8px solid var(--arancio)}
+.text .footnotes{margin-top:2.5em;font-size:16px;color:var(--lavanda);background:repeating-linear-gradient(90deg,var(--lavanda) 0 4px,transparent 4px 8px) top/100% 4px no-repeat;padding-top:20px}
+.text .footnotes p{margin:0}
+
+/* Colori della sintassi (Rouge) */
+.highlight .c,.highlight .ch,.highlight .cd,.highlight .cm,.highlight .cp,.highlight .cpf,.highlight .c1,.highlight .cs{color:var(--lavanda);font-style:italic}
+.highlight .k,.highlight .kc,.highlight .kd,.highlight .kn,.highlight .kp,.highlight .kr,.highlight .kt,.highlight .ow,.highlight .nt{color:var(--giallo)}
+.highlight .s,.highlight .sa,.highlight .sb,.highlight .sc,.highlight .dl,.highlight .sd,.highlight .s1,.highlight .s2,.highlight .se,.highlight .sh,.highlight .si,.highlight .sx,.highlight .sr,.highlight .ss,.highlight .na,.highlight .gi{color:var(--ciano)}
+.highlight .m,.highlight .mb,.highlight .mf,.highlight .mh,.highlight .mi,.highlight .il,.highlight .mo,.highlight .nb,.highlight .bp,.highlight .nf,.highlight .fm,.highlight .nc,.highlight .gd{color:var(--arancio)}
+.highlight .err{color:var(--arancio);text-decoration:underline wavy}
+
+/* Archivio */
+.anno h2{margin:28px 0 8px;font-size:46px;line-height:1;color:var(--giallo)}
+.anno ul{list-style:none;margin:0;padding:0}
+.anno li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 16px;align-items:baseline;padding:14px 0;background:repeating-linear-gradient(90deg,var(--lavanda) 0 4px,transparent 4px 8px) top/100% 4px no-repeat}
+.anno time{font:400 28px/1.2 var(--pixel);color:var(--arancio)}
+.page .anno a{color:var(--testo);text-decoration:none;font:400 32px/1.1 var(--pixel)}
+.page .anno a:hover{color:var(--giallo);text-decoration:underline}
+
+/* Il nome del blog resta in Sixtyfour anche quando è un h1 */
+.page .logo{font-family:var(--logo)}
+/* Piè di pagina: se i link sono tanti vanno a capo loro, non i bottoncini */
+.foot>div{flex:1 1 320px}
+
+/* Schermi medi: il riquadro va sopra il testo, che così non si schiaccia */
+@container (max-width:980px){
+  .single{grid-template-columns:minmax(0,1fr)}
+  .info{grid-row:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin-bottom:24px}
+  .info dd{margin:0}
+}
+
+/* Telefono: il fianco diventa un binario sottile, il menu va sotto l'intestazione */
+@container (max-width:760px){
+  .frame{--s:16px;--b:24px;--in:16px;padding:12px}
+  .cap.top{padding-top:calc(var(--b) + 28px);padding-bottom:20px}
+  .bar .o{flex-basis:20%}.bar .end{flex-basis:36px}.bar .y{flex-basis:16px}
+  .mast{gap:12px;flex-wrap:wrap}
+  .logo,.small .logo{font-size:25px}
+  .art{flex-basis:190px;width:190px;margin:4px auto 0}
+  .small .art{display:none}
+  .side{display:contents}
+  .menu{grid-column:2;grid-row:2;padding-bottom:12px}
+  .menu ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .page .menu a{min-height:48px;padding:6px 8px;font-size:27px}
+  .fill{grid-column:1;grid-row:2/4}
+  main{grid-column:2;grid-row:3;padding:12px 0 28px}
+  .post{grid-template-columns:minmax(0,1fr);padding:24px 0}
+  .date b{display:inline;font-size:52px;margin-right:4px}
+  .post h3{font-size:35px}
+  .single{grid-template-columns:minmax(0,1fr)}
+  .title{margin-bottom:20px;padding-bottom:20px}
+  .title h1{font-size:46px}
+  .info{grid-row:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin-bottom:24px}
+  .info dd{margin:0}
+  .text .lead{font-size:20px}
+  .near{grid-template-columns:minmax(0,1fr)}
+  .page .near a+a{text-align:left}
+  .text h1{font-size:40px}
+  .text h2{font-size:36px}
+  .text h3{font-size:31px}
+  .anno li{grid-template-columns:minmax(0,1fr)}
+}

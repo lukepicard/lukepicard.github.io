@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="single solo">
+<header class="title">
+<h1>{{ page.title | escape }}</h1>
+</header>
+<div class="text">
+{{ content | replace: '<pre', '<pre tabindex="0"' | replace: '<table', '<table tabindex="0"' }}
+</div>
+</article>

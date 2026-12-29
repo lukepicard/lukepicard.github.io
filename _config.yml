@@ -25,6 +25,14 @@ description: >- # this means to ignore newlines until "baseurl:"
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "" # the base hostname & protocol for your site, e.g. http://example.com
 
+lang: it
+autore: Luca
+
+# Link nel piè di pagina: togli il # e scrivi il tuo nome utente.
+# Se una riga resta commentata, il link non compare.
+# github_username:
+# linkedin_username:
+
 mastodon:
   - username: lucapicard
     instance: livellosegreto.it
@@ -32,9 +40,15 @@ mastodon:
     instance: sociale.network
 
 # Build settings
-theme: minima
+theme: null # la grafica sta in _layouts, _includes e assets
 plugins:
   - jekyll-feed
+  - jekyll-paginate
+  - jekyll-seo-tag
+
+# Cinque post per pagina nella home
+paginate: 5
+paginate_path: "/pagina:num/"
 
 # Exclude from processing.
 # The following items will not be processed, by default.

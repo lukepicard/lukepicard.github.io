@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<article class="single">
+<header class="title">
+<time class="date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include data.html data=page.date %}</time>
+<h1>{{ page.title | escape }}</h1>
+</header>
+
+<div class="text">
+{{ content | replace: '<pre', '<pre tabindex="0"' | replace: '<table', '<table tabindex="0"' }}
+</div>
+
+<dl class="info">
+<dt>Lettura</dt><dd>{% include minuti.html testo=content %}</dd>
+{%- if page.tags.size > 0 %}
+<dt>Temi</dt><dd>{{ page.tags | join: ", " | escape }}</dd>
+{%- endif %}
+{%- if page.ai == true %}
+<dt>Nota</dt><dd>Scritto con l'aiuto di Claude</dd>
+{%- endif %}
+</dl>
+
+<nav class="near" aria-label="Altri post">
+{%- if page.previous %}
+<a href="{{ page.previous.url | relative_url }}"><small>Post precedente</small>{{ page.previous.title | escape }}</a>
+{%- else %}
+<a href="{{ '/' | relative_url }}"><small>Torna alla home</small>Tutti gli ultimi post</a>
+{%- endif %}
+{%- if page.next %}
+<a href="{{ page.next.url | relative_url }}"><small>Post successivo</small>{{ page.next.title | escape }}</a>
+{%- else %}
+<a href="{{ '/' | relative_url }}"><small>Torna alla home</small>Tutti gli ultimi post</a>
+{%- endif %}
+</nav>
+</article>

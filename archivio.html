@@ -1,0 +1,16 @@
+---
+layout: page
+title: Archivio
+permalink: /archivio/
+---
+{% assign anni = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for anno in anni %}
+<section class="anno">
+<h2>{{ anno.name }}</h2>
+<ul>
+{%- for post in anno.items %}
+<li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% include data.html data=post.date formato="breve" %}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+{%- endfor %}
+</ul>
+</section>
+{% endfor %}
