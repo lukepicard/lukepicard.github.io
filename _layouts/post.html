@@ -20,6 +20,10 @@ layout: default
 <dt>Nota</dt><dd>Scritto con l'aiuto di Claude</dd>
 {%- endif %}
 </dl>
+{%- if page.mastodon_url %}
+
+<p class="commenta"><a href="{{ page.mastodon_url | escape }}">Commenta su Mastodon</a></p>
+{%- endif %}
 
 <nav class="near" aria-label="Altri post">
 {%- if page.previous %}

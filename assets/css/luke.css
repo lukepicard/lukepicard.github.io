@@ -44,7 +44,9 @@ body{margin:0;background:var(--blu)}
 .page .logo a{color:inherit;text-decoration:none}
 .logo span{color:var(--giallo)}
 .tag{margin:14px 0 0;max-width:44ch;text-wrap:balance}
-.art{flex:0 0 260px;width:260px;height:auto;display:block}
+.art{flex:0 0 260px;width:260px;height:auto;display:block;touch-action:manipulation}
+/* Giochi nascosti senza animazione: così, quando tocca a loro, partono da capo */
+.art .gioco[display="none"] *{animation:none}
 .small .logo{font-size:28px}
 .small .art{flex-basis:120px;width:120px}
 .cap.small{padding-bottom:28px}
@@ -93,6 +95,9 @@ main{padding:20px 0 40px}
 .info{margin:0;font-size:16px;line-height:1.45}
 .info dt{font:400 30px/1.1 var(--pixel);color:var(--arancio)}
 .info dd{margin:2px 0 20px}
+.commenta{margin:0}
+.page .commenta a{display:inline-flex;align-items:center;min-height:48px;padding:4px 18px;background:var(--lavanda);color:var(--notte);font:400 30px/1.1 var(--pixel);text-decoration:none}
+.page .commenta a:hover{background:var(--giallo)}
 .near{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:var(--g);margin-top:24px}
 .page .near a{padding:16px 18px;background:var(--lavanda);color:var(--notte);text-decoration:none;font:400 30px/1.05 var(--pixel);text-wrap:balance}
 .page .near a+a{background:var(--testo);text-align:right}
@@ -202,6 +207,8 @@ main{padding:20px 0 40px}
   .text h2{font-size:36px}
   .text h3{font-size:31px}
   .anno li{grid-template-columns:minmax(0,1fr)}
+  .foot p+p{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:8px}
+  .foot p+p a{margin-right:0}
 }
 
 /* Da Mastodon: stesse righe dei post, testo semplice con i suoi a capo */
