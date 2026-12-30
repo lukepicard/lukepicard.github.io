@@ -44,7 +44,9 @@ body{margin:0;background:var(--blu)}
 .page .logo a{color:inherit;text-decoration:none}
 .logo span{color:var(--giallo)}
 .tag{margin:14px 0 0;max-width:44ch;text-wrap:balance}
-.art{flex:0 0 260px;width:260px;height:auto;display:block}
+.art{flex:0 0 260px;width:260px;height:auto;display:block;touch-action:manipulation}
+/* Giochi nascosti senza animazione: così, quando tocca a loro, partono da capo */
+.art .gioco[display="none"] *{animation:none}
 .small .logo{font-size:28px}
 .small .art{flex-basis:120px;width:120px}
 .cap.small{padding-bottom:28px}

@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+<script src="{{ '/assets/js/computer.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <div class="head"><h2>{% if paginator.previous_page %}Post meno recenti{% else %}Ultimi post{% endif %}</h2></div>
 
 {% for post in paginator.posts %}

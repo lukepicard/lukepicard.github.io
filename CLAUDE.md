@@ -10,7 +10,7 @@ Aggiornato al 29 dicembre 2026.
 - Mostrare il codice un file alla volta, spiegando in parole semplici a che cosa serve.
 - Non modificare il testo dei post. Indirizzi dei post, `/about/` e `/feed.xml` non devono cambiare.
 - HTML e CSS semplici: niente framework, niente JavaScript per l'aspetto.
-- JavaScript è ammesso solo per la sezione "Da Mastodon", senza librerie.
+- JavaScript è ammesso solo per la sezione "Da Mastodon" e per il cambio di gioco, senza librerie.
 
 ## Pubblicazione
 
@@ -34,7 +34,8 @@ bundle exec jekyll serve
 - `_layouts/`: `default`, `home`, `post`, `page`.
 - `_includes/`: intestazione, menu, piè di pagina, computer a pixel, date in italiano,
   minuti di lettura, riassunto.
-- `_includes/computer.html`: SVG del computer con il videogioco. Il suo stile sta apposta lì
+- `_includes/computer.html`: SVG del computer con tre videogiochi (easter egg: un clic passa al
+  successivo, in `assets/js/computer.js`, solo nella home; nessun indizio). Il suo stile sta apposta lì
   dentro (blocco `<style>`) e non in `luke.css`.
 - `assets/icone/`: favicon (SVG, PNG 32px di riserva) e icona per la schermata Home (180px),
   collegate in `_includes/head.html`.
@@ -44,7 +45,7 @@ bundle exec jekyll serve
   contenuto mostra solo avviso e link. Testo inserito sempre come testo semplice, mai HTML.
   Se non c'è nulla o Mastodon non risponde, la sezione non compare.
 - `assets/css/luke.css`: unico foglio di stile, colori come variabili in cima.
-- Agli indirizzi di `luke.css` e `mastodon.js` si aggiunge `?v=` con l'ora di pubblicazione, così
+- Agli indirizzi di `luke.css`, `mastodon.js` e `computer.js` si aggiunge `?v=` con l'ora di pubblicazione, così
   il browser scarica la versione nuova. Farlo anche per ogni nuovo file CSS o JavaScript.
 - `assets/fonts/`: woff2 e licenze. Sixtyfour (nome del blog), Jersey 10 (titoli, date, menu),
   Lexend 400 e 700 (testo).
@@ -72,7 +73,7 @@ bundle exec jekyll serve
   righe sui diversi schermi sono volute. Le stesse righe stanno su cornice, menu e cursore
   (lì scorrono con la pagina, ed è voluto). In stampa niente sfondo, testo scuro su bianco.
 - Le animazioni del sito sono due: il cursore dopo il nome del blog (in home lampeggia sempre,
-  altrove 5 volte) e il videogioco nel monitor, una volta sola a ogni apertura della home.
+  altrove 5 volte) e il videogioco nel monitor, una volta sola a ogni apertura della home o cambio di gioco.
   Con "riduci movimento" sono ferme entrambe.
 - Computer e favicon sono disegni originali, senza marchi.
 - La 404 è volutamente diversa dal resto del sito: schermo nero, scritta viola al centro, righe
