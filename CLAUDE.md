@@ -11,7 +11,8 @@ Aggiornato al 30 dicembre 2026.
 - Mostrare il codice un file alla volta, spiegando in parole semplici a che cosa serve.
 - Non modificare il testo dei post. Indirizzi dei post, `/about/` e `/feed.xml` non devono cambiare.
 - HTML e CSS semplici: niente framework, niente JavaScript per l'aspetto.
-- JavaScript è ammesso solo per la sezione "Da Mastodon" e per il cambio di gioco, senza librerie.
+- JavaScript è ammesso solo per la sezione "Da Mastodon", per il cambio di gioco e per la scelta del
+  monitor (eccezione alla regola qui sopra), senza librerie.
 
 ## Pubblicazione
 
@@ -47,8 +48,17 @@ bundle exec jekyll serve
   contenuto mostra solo avviso e link. Testo inserito sempre come testo semplice, mai HTML.
   Se non c'è nulla o Mastodon non risponde, la sezione non compare.
 - `assets/css/luke.css`: unico foglio di stile, colori come variabili in cima.
-- Agli indirizzi di `luke.css`, `mastodon.js` e `computer.js` si aggiunge `?v=` con l'ora di pubblicazione, così
+- Agli indirizzi di `luke.css`, `mastodon.js`, `computer.js` e `monitor.js` si aggiunge `?v=` con l'ora di pubblicazione, così
   il browser scarica la versione nuova. Farlo anche per ogni nuovo file CSS o JavaScript.
+- Monitor: tre temi, blu (predefinito, senza regole sue), CGA e fosfori verdi (`verde`).
+  - `assets/js/monitor.js`: aggiunge il bottoncino nel piè di pagina e salva la scelta in
+    `localStorage` (chiave `monitor`); caricato da `_includes/piede.html`. Senza JavaScript il blog
+    resta blu e il bottoncino non c'è.
+  - `_includes/head.html`: una riga prima del foglio di stile applica il tema salvato senza lampo blu.
+  - `assets/css/luke.css`: i temi stanno in fondo, sotto `[data-monitor=...]`.
+  - Il CGA usa solo nero, `#55FFFF`, `#FF55FF` e bianco: ogni aggiunta deve rispettarlo.
+  - Un colore nuovo nel computer a pixel va abbinato anche in CGA e in verde (regole `.art [fill=...]`).
+  - La 404 resta nera e viola e le foto negli articoli tengono i loro colori, con ogni monitor.
 - `assets/fonts/`: woff2 e licenze. Sixtyfour (nome del blog), Jersey 10 (titoli, date, menu),
   Lexend 400 e 700 (testo).
 - `index.html` (deve restare HTML, lo richiede la paginazione), `archivio.html`, `about.markdown`.
