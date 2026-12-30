@@ -44,6 +44,8 @@ bundle exec jekyll serve
   contenuto mostra solo avviso e link. Testo inserito sempre come testo semplice, mai HTML.
   Se non c'è nulla o Mastodon non risponde, la sezione non compare.
 - `assets/css/luke.css`: unico foglio di stile, colori come variabili in cima.
+- Agli indirizzi di `luke.css` e `mastodon.js` si aggiunge `?v=` con l'ora di pubblicazione, così
+  il browser scarica la versione nuova. Farlo anche per ogni nuovo file CSS o JavaScript.
 - `assets/fonts/`: woff2 e licenze. Sixtyfour (nome del blog), Jersey 10 (titoli, date, menu),
   Lexend 400 e 700 (testo).
 - `index.html` (deve restare HTML, lo richiede la paginazione), `archivio.html`, `about.markdown`.
