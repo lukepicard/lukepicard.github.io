@@ -1,11 +1,12 @@
 # Luke (B)Log: appunti per riprendere il lavoro
 
 Blog personale di Luca, in italiano. Jekyll su GitHub Pages, https://lukepicard.github.io.
-Aggiornato al 29 dicembre 2026.
+Aggiornato al 30 dicembre 2026.
 
 ## Come si lavora
 
 - Lavorare su un ramo, mai direttamente su `main`: ogni modifica a `main` pubblica il sito.
+  Unica eccezione: l'annuncio automatico, che scrive `mastodon_url` nell'articolo.
 - Aprire una pull request e unirla solo dopo l'ok di Luca; poi controllare l'action e il sito.
 - Mostrare il codice un file alla volta, spiegando in parole semplici a che cosa serve.
 - Non modificare il testo dei post. Indirizzi dei post, `/about/` e `/feed.xml` non devono cambiare.
@@ -14,7 +15,8 @@ Aggiornato al 29 dicembre 2026.
 
 ## Pubblicazione
 
-- Compilazione standard "pages build and deployment" da `main`, senza un workflow nel repository.
+- Compilazione standard "pages build and deployment" da `main`, senza un workflow nel repository
+  (quello che c'è serve solo per gli annunci su Mastodon).
 - GitHub usa `github-pages` 232 (Jekyll 3.10): il `Gemfile` deve avere lo stesso numero, vedi
   https://github.com/actions/jekyll-build-pages/blob/main/Gemfile
 - `Gemfile.lock` non va nel repository: chiede versioni che GitHub non ha e fa comparire un avviso.
@@ -53,12 +55,33 @@ bundle exec jekyll serve
 - `404.html`: pagina completa, senza layout (`layout: null`); il suo stile è in fondo a `luke.css`
   (classe `.spento`) e il colore del tema del browser viene da `theme_color`.
 
+## Annuncio su Mastodon
+
+- `.github/workflows/annuncia-su-mastodon.yml` (quando e con quali permessi) e
+  `.github/scripts/annuncia.rb` (la logica, solo Ruby senza gemme).
+- Parte a ogni push su `main` che tocca `_posts/`, oppure a mano; a mano è in prova, se non si toglie
+  la spunta. La prova legge il ramo scelto, senza chiave e senza permessi di scrittura.
+- Riguarda solo i post con `mastodon: true` e senza `mastodon_url`. Aspetta la pagina (10 minuti al
+  massimo), pubblica, scrive `mastodon_url` su `main`, chiede a Pages di ripubblicare con l'API
+  `pages/builds`: i commit fatti con `GITHUB_TOKEN` non avviano la pubblicazione.
+- La chiave è nel secret `MASTODON_TOKEN` (solo `write:statuses`), passata al solo passaggio che pubblica.
+- Mai due annunci: un'esecuzione alla volta, `Idempotency-Key` (Mastodon la ricorda solo per un'ora) e
+  controllo degli ultimi 40 post pubblici: se uno ha già il link dell'articolo, si usa quello.
+- L'indirizzo è calcolato come fa Jekyll, in UTC. Con `permalink`, `slug`, `category` o `categories`
+  lo script si ferma: se servono, o se cambia `permalink` in `_config.yml`, va aggiornato.
+- Niente avvio da pull request; solo action ufficiali di GitHub, fissate per SHA.
+- Dopo ogni modifica: `ruby .github/scripts/prova_annuncia.rb` (dati finti, non contatta nessuno).
+
 ## Scrivere un post
 
 - `ai: true` nell'intestazione mostra "Scritto con l'aiuto di Claude". Lo decide Luca.
 - `description:` sostituisce il riassunto in home (di norma il primo paragrafo di testo).
 - `tags:` compaiono come "Temi" (testo semplice, non ci sono pagine per tema).
-- `mastodon_url:` (indirizzo del post su Mastodon) mostra il link "Commenta su Mastodon".
+- `mastodon: true` annuncia l'articolo su Mastodon quando arriva su `main`. Lo decide Luca.
+- `mastodon_testo:` testo dell'annuncio; se manca vale `description`, poi il titolo. Il link si aggiunge
+  da solo; un testo troppo lungo viene accorciato.
+- `mastodon_url:` (indirizzo del post su Mastodon) mostra il link "Commenta su Mastodon". Con
+  `mastodon: true` lo scrive il workflow.
 - Nota in riquadro: `{: .nota}` sulla riga prima del paragrafo.
 
 ## Scelte fatte
@@ -90,4 +113,4 @@ bundle exec jekyll serve
 
 ## Ancora aperto
 
-- Annuncio automatico degli articoli su Mastodon.
+- Primo annuncio vero su Mastodon: controllare action, pulsante sull'articolo e commit su `main`.
