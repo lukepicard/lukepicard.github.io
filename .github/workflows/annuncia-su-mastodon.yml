@@ -1,0 +1,79 @@
+# Annuncia su Mastodon gli articoli con "mastodon: true" e senza mastodon_url.
+# La logica sta in .github/scripts/annuncia.rb.
+name: Annuncia su Mastodon
+
+on:
+  push:
+    branches: [main]
+    paths: ["_posts/**"]
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: "Prova: mostra il testo senza pubblicare"
+        type: boolean
+        default: true
+
+# Nessun permesso di base: ogni lavoro chiede solo quelli che gli servono.
+permissions: {}
+
+jobs:
+  prova:
+    name: Prova, senza pubblicare
+    if: github.event_name == 'workflow_dispatch' && inputs.prova
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      # Legge il ramo scelto all'avvio: si può provare un articolo prima di unirlo.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Mostra il testo
+        run: ruby .github/scripts/annuncia.rb prova
+
+  annuncio:
+    name: Annuncio
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || !inputs.prova)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    # Un annuncio alla volta; quello in corso non viene mai interrotto.
+    concurrency:
+      group: annuncio-mastodon
+      cancel-in-progress: false
+    permissions:
+      contents: write # scrivere mastodon_url nell'articolo
+      pages: write # chiedere la pubblicazione del sito
+    steps:
+      # Sempre l'ultima versione di main, non quella che ha avviato il lavoro:
+      # chi era in coda vede così i mastodon_url appena scritti.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Aspetta che l'articolo sia online
+        id: attendi
+        run: ruby .github/scripts/annuncia.rb attendi
+
+      - name: Pubblica su Mastodon
+        id: annuncia
+        if: steps.attendi.outputs.pronti == 'true'
+        env:
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+        run: ruby .github/scripts/annuncia.rb annuncia
+
+      # Anche se un secondo annuncio non è riuscito, il primo va salvato.
+      - name: Salva il link nell'articolo
+        id: salva
+        if: always() && steps.annuncia.outputs.annunciati == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ruby .github/scripts/annuncia.rb salva
+
+      # I commit fatti con GITHUB_TOKEN non avviano la pubblicazione di Pages.
+      - name: Ripubblica il sito
+        if: always() && steps.salva.outputs.salvati == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ruby .github/scripts/annuncia.rb aggiorna
