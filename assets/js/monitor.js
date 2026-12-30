@@ -1,16 +1,20 @@
-/* Sceglie il "monitor" del blog: blu, CGA o fosfori verdi.
+/* Sceglie il "monitor" del blog: blu, CGA, fosfori verdi, Amiga o LCARS.
    Il tema salvato viene applicato prima, da una riga in _includes/head.html:
    qui ci sono il bottoncino e il salvataggio. */
 (function () {
   var monitor = [
     { id: "blu", nome: "blu", barra: "#15176A" },
     { id: "cga", nome: "CGA", barra: "#000000" },
-    { id: "verde", nome: "verde", barra: "#04140A" }
+    { id: "verde", nome: "verde", barra: "#04140A" },
+    { id: "amiga", nome: "Amiga", barra: "#000033" },
+    { id: "lcars", nome: "LCARS", barra: "#000000" }
   ];
   var elenco = document.querySelector(".badges");
   if (!elenco) return;
 
   var radice = document.documentElement;
+  var indirizzo = document.currentScript.src;
+  var caricato = false;
   var barra = document.querySelector('meta[name="theme-color"]');
   var attuale = 0;
   function scegli(id) {
@@ -34,6 +38,14 @@
     else radice.dataset.monitor = m.id;
     if (barra) barra.content = m.barra;
     bottone.textContent = "Monitor: " + m.nome;
+    /* Lo schermo dei sensori si scarica solo se serve: monitor LCARS, in home */
+    if (m.id === "lcars" && !caricato && document.querySelector(".mast .art")) {
+      caricato = true;
+      var script = document.createElement("script");
+      script.src = indirizzo.replace("monitor.js", "lcars.js");
+      document.head.appendChild(script);
+    }
+    document.dispatchEvent(new Event("monitor"));
   }
 
   bottone.addEventListener("click", function () {

@@ -48,19 +48,31 @@ bundle exec jekyll serve
   contenuto mostra solo avviso e link. Testo inserito sempre come testo semplice, mai HTML.
   Se non c'è nulla o Mastodon non risponde, la sezione non compare.
 - `assets/css/luke.css`: unico foglio di stile, colori come variabili in cima.
-- Agli indirizzi di `luke.css`, `mastodon.js`, `computer.js` e `monitor.js` si aggiunge `?v=` con l'ora di pubblicazione, così
+- Agli indirizzi di `luke.css`, `mastodon.js`, `computer.js`, `monitor.js` e (tramite lui) `lcars.js` si aggiunge `?v=` con l'ora di pubblicazione, così
   il browser scarica la versione nuova. Farlo anche per ogni nuovo file CSS o JavaScript.
-- Monitor: tre temi, blu (predefinito, senza regole sue), CGA e fosfori verdi (`verde`).
+- Monitor: cinque temi, nell'ordine blu (predefinito, senza regole sue), CGA, fosfori verdi (`verde`),
+  Amiga e LCARS.
   - `assets/js/monitor.js`: aggiunge il bottoncino nel piè di pagina e salva la scelta in
     `localStorage` (chiave `monitor`); caricato da `_includes/piede.html`. Senza JavaScript il blog
     resta blu e il bottoncino non c'è.
   - `_includes/head.html`: una riga prima del foglio di stile applica il tema salvato senza lampo blu.
   - `assets/css/luke.css`: i temi stanno in fondo, sotto `[data-monitor=...]`.
   - Il CGA usa solo nero, `#55FFFF`, `#FF55FF` e bianco: ogni aggiunta deve rispettarlo.
-  - Un colore nuovo nel computer a pixel va abbinato anche in CGA e in verde (regole `.art [fill=...]`).
+  - Un colore nuovo nel computer a pixel va abbinato anche in CGA, verde e Amiga (regole
+    `.art [fill=...]`); con LCARS il computer è nascosto.
+  - Amiga: solo colori a tre cifre `#RGB` (i 4096), anche dentro i PNG, niente mezze trasparenze,
+    sfumature a fasce nette. La curva della cornice è un PNG a pixel da 2 dentro il CSS, uno per computer
+    e uno per telefono: dipende da `--s`, `--b` e dalla larghezza di `.elbow`.
+  - LCARS: tinte piatte su nero, curve vettoriali, carattere Anton, palette nello stile di Michael Okuda.
+    Niente loghi, navi o altri marchi di Star Trek. Il pezzo curvo di `.elbow` si sovrappone di 1px alle
+    barre, altrimenti con lo zoom si vede un filo.
+  - `assets/js/lcars.js`: lo schermo dei sensori in home, un canvas con tre viste (mappa, sensori,
+    segnali) in ciclo continuo. Lo carica `monitor.js`, solo in home con LCARS: non va nei layout.
+    Un clic passa alla vista successiva (easter egg: nessun pulsante, cursore o scritta che lo suggerisca).
+    Fermo con "riduci movimento" e quando non è visibile.
   - La 404 resta nera e viola e le foto negli articoli tengono i loro colori, con ogni monitor.
 - `assets/fonts/`: woff2 e licenze. Sixtyfour (nome del blog), Jersey 10 (titoli, date, menu),
-  Lexend 400 e 700 (testo).
+  Lexend 400 e 700 (testo), Anton (solo monitor LCARS, si scarica solo con quello).
 - `index.html` (deve restare HTML, lo richiede la paginazione), `archivio.html`, `about.markdown`.
 - `404.html`: pagina completa, senza layout (`layout: null`); il suo stile è in fondo a `luke.css`
   (classe `.spento`) e il colore del tema del browser viene da `theme_color`.
@@ -106,7 +118,7 @@ bundle exec jekyll serve
 - Sfondo da tubo catodico (`body::before`: righe e alone di fosforo). Le irregolarità delle
   righe sui diversi schermi sono volute. Le stesse righe stanno su cornice, menu e cursore
   (lì scorrono con la pagina, ed è voluto). In stampa niente sfondo, testo scuro su bianco.
-- Le animazioni del sito sono due: il cursore dopo il nome del blog (in home lampeggia sempre,
+- Le animazioni del sito sono due (più lo schermo dei sensori LCARS): il cursore dopo il nome del blog (in home lampeggia sempre,
   altrove 5 volte) e il videogioco nel monitor, una volta sola a ogni apertura della home o cambio di gioco.
   Con "riduci movimento" sono ferme entrambe.
 - Computer e favicon sono disegni originali, senza marchi.
