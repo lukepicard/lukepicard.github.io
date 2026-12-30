@@ -55,6 +55,7 @@ bundle exec jekyll serve
 - `ai: true` nell'intestazione mostra "Scritto con l'aiuto di Claude". Lo decide Luca.
 - `description:` sostituisce il riassunto in home (di norma il primo paragrafo di testo).
 - `tags:` compaiono come "Temi" (testo semplice, non ci sono pagine per tema).
+- `mastodon_url:` (indirizzo del post su Mastodon) mostra il link "Commenta su Mastodon".
 - Nota in riquadro: `{: .nota}` sulla riga prima del paragrafo.
 
 ## Scelte fatte
@@ -87,4 +88,3 @@ bundle exec jekyll serve
 ## Ancora aperto
 
 - Annuncio automatico degli articoli su Mastodon.
-- Pulsante "Commenta su Mastodon".

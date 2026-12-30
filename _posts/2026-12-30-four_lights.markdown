@@ -5,6 +5,7 @@ date: 2026-12-30 10:00:00 +0100
 tags: startrek ricordi
 description: "Un nickname scelto a vent'anni, un flauto, un tavolo da poker. Il mio saluto a Patrick Stewart."
 ai: true
+mastodon_url: https://livellosegreto.it/@lucapicard/117874884178357972
 ---
 
 ![Patrick Stewart sorride sul palco del Comic-Con con il braccio alzato](/assets/2026-12-30/patrick_stewart.jpg){: width="400"}
