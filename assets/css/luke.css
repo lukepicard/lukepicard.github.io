@@ -250,3 +250,51 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .spento a:hover{color:var(--giallo)}
 .spento a:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
 @media print{.spento::after{display:none}.spento,.spento a{color:#000}}
+
+/* ---- Monitor: temi scelti con il bottoncino nel piè di pagina ----
+   Il blu è quello predefinito e non ha regole sue. */
+
+/* CGA: solo nero, ciano, magenta e bianco. I mezzi toni sono a retino. */
+[data-monitor=cga]{--blu:#000;--notte:#000;--testo:#FFF;--lavanda:#5FF;--giallo:#F5F;--arancio:#FFF;--ciano:#5FF;--ombra:#F5F}
+[data-monitor=cga] body::before,[data-monitor=cga] .elbow,[data-monitor=cga] .page .frame .bar i,[data-monitor=cga] .page .side .menu li a,[data-monitor=cga] .page .logo::after{background-image:none}
+[data-monitor=cga] .fill{background:repeating-conic-gradient(#5FF 0 25%,#000 0 50%) 0 0/4px 4px}
+[data-monitor=cga] .text pre,[data-monitor=cga] .text .nota{border:2px solid #5FF}
+[data-monitor=cga] .text .nota{border-left:8px solid #F5F}
+[data-monitor=cga] .art [fill="#15176A"],[data-monitor=cga] .art [fill="#0D0F4A"],[data-monitor=cga] .art [fill="#5A4A2C"]{fill:#000}
+[data-monitor=cga] .art [fill="#3A40A6"],[data-monitor=cga] .art [fill="#6A73D6"],[data-monitor=cga] .art [fill="#F29A3C"],[data-monitor=cga] .art [fill="#8A7140"]{fill:#F5F}
+[data-monitor=cga] .art [fill="#7FE3F2"],[data-monitor=cga] .art [fill="#A3AEFB"],[data-monitor=cga] .art [fill="#C0A565"]{fill:#5FF}
+[data-monitor=cga] .art [fill="#C6CEFF"],[data-monitor=cga] .art [fill="#FFE76A"],[data-monitor=cga] .art [fill="#E2CD92"],[data-monitor=cga] .art [fill="#F6EAC2"]{fill:#FFF}
+
+/* Fosfori verdi: un colore solo, a intensità diverse */
+[data-monitor=verde]{--blu:#04140A;--notte:#020A05;--testo:#7CF7A2;--lavanda:#35C765;--giallo:#C9FFD6;--arancio:#2BB35A;--ciano:#8DFFB0;--ombra:#125029}
+[data-monitor=verde] body:not(.spento)::before{background:repeating-linear-gradient(rgba(0,0,0,.3) 0 1px,transparent 1px 3px),radial-gradient(circle max(62vw,340px) at 42% 180px,rgba(43,179,90,.2),rgba(43,179,90,0))}
+[data-monitor=verde] :is(.logo,.title h1,.head h2,.date b){text-shadow:0 0 12px rgba(124,247,162,.45)}
+[data-monitor=verde] .art [fill="#15176A"]{fill:#04140A}
+[data-monitor=verde] .art [fill="#0D0F4A"]{fill:#020A05}
+[data-monitor=verde] .art [fill="#3A40A6"]{fill:#125029}
+[data-monitor=verde] .art [fill="#6A73D6"]{fill:#1F8443}
+[data-monitor=verde] .art [fill="#7FE3F2"]{fill:#8DFFB0}
+[data-monitor=verde] .art [fill="#A3AEFB"]{fill:#35C765}
+[data-monitor=verde] .art [fill="#C6CEFF"]{fill:#7CF7A2}
+[data-monitor=verde] .art [fill="#F29A3C"]{fill:#2BB35A}
+[data-monitor=verde] .art [fill="#FFE76A"]{fill:#C9FFD6}
+[data-monitor=verde] .art [fill="#5A4A2C"]{fill:#0B2E17}
+[data-monitor=verde] .art [fill="#8A7140"]{fill:#17612F}
+[data-monitor=verde] .art [fill="#C0A565"]{fill:#239A4C}
+[data-monitor=verde] .art [fill="#E2CD92"]{fill:#49D878}
+[data-monitor=verde] .art [fill="#F6EAC2"]{fill:#A9FFC0}
+
+/* Il bottoncino: lo aggiunge monitor.js, senza JavaScript non compare */
+.badges button{height:44px;padding:0 12px;background:var(--lavanda);border:3px solid;border-color:var(--testo) var(--ombra) var(--ombra) var(--testo);border-radius:0;font:400 26px/1 var(--pixel);color:var(--notte);cursor:pointer;touch-action:manipulation}
+.badges button:hover{background:var(--giallo)}
+.badges button:active{border-color:var(--ombra) var(--testo) var(--testo) var(--ombra)}
+.badges button:focus-visible{outline:3px solid var(--giallo);outline-offset:3px}
+.badges .scelta{display:block;padding:0;border:0;background:none}
+/* Gli altri due bottoncini tengono i colori di prima */
+.badges .scelta+li{background:var(--notte);color:var(--giallo)}
+.badges .scelta+li+li{background:var(--arancio);color:var(--notte)}
+
+/* La 404 resta nera e viola: il suo giallo non segue il monitor */
+.spento{--giallo:#FFE76A}
+/* In stampa nessun alone attorno ai titoli verdi */
+@media print{.page *{text-shadow:none!important}}
