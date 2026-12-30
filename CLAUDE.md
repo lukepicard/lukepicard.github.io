@@ -74,6 +74,7 @@ bundle exec jekyll serve
 
 ## Scrivere un post
 
+- `_posts/README.md`: istruzioni per Luca, escluse dal sito in `_config.yml`. Aggiornarle insieme alle opzioni.
 - `ai: true` nell'intestazione mostra "Scritto con l'aiuto di Claude". Lo decide Luca.
 - `description:` sostituisce il riassunto in home (di norma il primo paragrafo di testo).
 - `tags:` compaiono come "Temi" (testo semplice, non ci sono pagine per tema).

@@ -50,6 +50,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - _posts/README.md
 
 # Cinque post per pagina nella home
 paginate: 5
