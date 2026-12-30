@@ -86,6 +86,5 @@ bundle exec jekyll serve
 
 ## Ancora aperto
 
-- LinkedIn: manca `linkedin_username` in `_config.yml`, quindi il link non compare.
 - Annuncio automatico degli articoli su Mastodon.
 - Pulsante "Commenta su Mastodon".

@@ -202,6 +202,8 @@ main{padding:20px 0 40px}
   .text h2{font-size:36px}
   .text h3{font-size:31px}
   .anno li{grid-template-columns:minmax(0,1fr)}
+  .foot p+p{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:8px}
+  .foot p+p a{margin-right:0}
 }
 
 /* Da Mastodon: stesse righe dei post, testo semplice con i suoi a capo */
