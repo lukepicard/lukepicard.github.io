@@ -298,3 +298,155 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .spento{--giallo:#FFE76A}
 /* In stampa nessun alone attorno ai titoli verdi */
 @media print{.page *{text-shadow:none!important}}
+
+/* Amiga: ogni colore ha tre cifre, #RGB, cioè uno dei 4096 possibili.
+   Niente mezze trasparenze: le sfumature sono fasce di colore, come quelle del Copper.
+   La curva della cornice è un'immagine a pixel da 2, una per computer e una per telefono. */
+[data-monitor=amiga]{--blu:#003;--notte:#102;--testo:#FED;--lavanda:#FA8;--giallo:#FD5;--arancio:#F95;--ciano:#6DF;--ombra:#639}
+[data-monitor=amiga] body:not(.spento)::before{background:linear-gradient(#003 0 10%,#104 10% 20%,#205 20% 30%,#306 30% 40%,#406 40% 50%,#505 50% 60%,#504 60% 70%,#604 70% 80%,#603 80% 90%,#702 90% 100%)}
+[data-monitor=amiga] .page .side .menu li a{background:linear-gradient(#FDB 0 16.67%,#FCA 16.67% 33.33%,#FB9 33.33% 50%,#FA8 50% 66.67%,#F97 66.67% 83.33%,#F86 83.33% 100%)}
+[data-monitor=amiga] .page .side .menu li:nth-child(even) a{background:linear-gradient(#FEF 0 16.67%,#FDF 16.67% 33.33%,#ECF 33.33% 50%,#DBF 50% 66.67%,#CAE 66.67% 83.33%,#B9D 83.33% 100%)}
+[data-monitor=amiga] .page .side .menu li:last-child a{background:linear-gradient(#CFF 0 16.67%,#AEF 16.67% 33.33%,#8DF 33.33% 50%,#6CF 50% 66.67%,#5BE 66.67% 83.33%,#4AD 83.33% 100%)}
+[data-monitor=amiga] .page .side .menu li a:is([aria-current],:hover){background:linear-gradient(#FFC 0 16.67%,#FFA 16.67% 33.33%,#FE8 33.33% 50%,#FD5 50% 66.67%,#FC3 66.67% 83.33%,#EB2 83.33% 100%)}
+[data-monitor=amiga] .page .logo::after{background-image:none}
+[data-monitor=amiga] :is(.logo,.head h2){color:transparent;background:linear-gradient(#FFC 0 11.11%,#FFA 11.11% 22.22%,#FE7 22.22% 33.33%,#FD5 33.33% 44.44%,#FB4 44.44% 55.56%,#F94 55.56% 66.67%,#F75 66.67% 77.78%,#F57 77.78% 88.89%,#E5A 88.89% 100%) text;-webkit-background-clip:text}
+[data-monitor=amiga] .logo span{color:#FD5}
+[data-monitor=amiga] .page .logo a{color:inherit}
+[data-monitor=amiga] .elbow{clip-path:none;image-rendering:pixelated;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIgAAAAkCAYAAABSZHLHAAACOklEQVR42u2a0ZHDIAxElZs0QAu0kBZSVEpIUddCWlALlJD7SJyTBQacyJjYuzOMRn+H782ugByoka6e7gR9nQ6tgPAOHxuACDBSQHiPD75LQKRbSDA0EN6BkN0Boh1DQqGBcMiZ/QAyBYaEIgICGbMPQK6e7lNguGzGAJBNA5JyjSwYESAnfPGtAiLhmHQNDQaA2AcgU3BUgxECkXPol+oH8a09IFVw5Bxj2AyqTc0BwdwWEA3HKFJyroF/5nJQSDA0EGsAknQOCYcGA7KVBESDoYAIHNoBAjg6giMDhoSCg72D/JTuOYpw8O0Bx/DHoX5enRvDwTxagcNrceD/xWS+jjl6hrkjuuOQcDj/3BSqSZXfNuEag2MMbiFTZoGEiSNGRks0lGo4IFul4CiAoaG4sO0L/TF1ahnFoIQDWg2OKTCsgSjOINI94sc2NXfI4RT1s1oJB4fHujAdloYjihgdL8VowY2mTS+/bQKO1q6RBCQJh7wpHTZx+0UcWOp0roajJRjZY+74xDIBh77hQz+/13CIu40e4HgBou89qqQvxtB/1j+HDDlzrA1H5CDZ2QPR0iRaBCurw1GOGKipZLRwJy8XdYDAPZaRcI/UQ9va7kFE9PPW/AHZxIvmRbhHD3CMHCQ7f0CLukfPqp9BAqppzcwevbhHPSCBiByqST2fv8ro4CArOse2AIEWO730drR900Hw6mpSC+pp/pgxg+DX5WZ1kxEjN6c3i35ev0lA5Ob0ZtHP679Mf9edGDBNt5nxAAAAAElFTkSuQmCC) 0 0/272px 72px no-repeat,linear-gradient(90deg,#820 0px 2px,#A30 2px 4px,#C50 4px 6px,#E62 6px 8px,#F83 8px 10px,#FA5 10px 12px,#FC7 12px 14px,#FEA 14px 16px,transparent 16px calc(100% - 16px),#FEA calc(100% - 16px) calc(100% - 14px),#FC7 calc(100% - 14px) calc(100% - 12px),#FA5 calc(100% - 12px) calc(100% - 10px),#F83 calc(100% - 10px) calc(100% - 8px),#E62 calc(100% - 8px) calc(100% - 6px),#C50 calc(100% - 6px) calc(100% - 4px),#A30 calc(100% - 4px) calc(100% - 2px),#820 calc(100% - 2px) calc(100% - 0px)) 0 70px/var(--s) calc(100% - 70px) no-repeat,linear-gradient(#F95 0 10%,#F85 10% 20%,#F75 20% 30%,#F66 30% 40%,#E66 40% 50%,#E57 50% 60%,#D58 60% 70%,#D48 70% 80%,#C49 80% 90%,#B4A 90% 100%) 0 70px/var(--s) calc(100% - 70px) no-repeat}
+[data-monitor=amiga] .page .frame .bar i{background:linear-gradient(#820 0px 2px,#A30 2px 4px,#C50 4px 6px,#E62 6px 8px,#F83 8px 10px,#FA5 10px 12px,#FC7 12px 14px,#FEA 14px 16px,#FEA 16px 18px,#FC7 18px 20px,#FA5 20px 22px,#F83 22px 24px,#E62 24px 26px,#C50 26px 28px,#A30 28px 30px,#820 30px 32px)}
+[data-monitor=amiga] .page .frame .bar .o{background:linear-gradient(#424 0px 2px,#536 2px 4px,#648 4px 6px,#85A 6px 8px,#A7C 8px 10px,#C9E 10px 12px,#DBF 12px 14px,#FDF 14px 16px,#FDF 16px 18px,#DBF 18px 20px,#C9E 20px 22px,#A7C 22px 24px,#85A 24px 26px,#648 26px 28px,#536 28px 30px,#424 30px 32px)}
+[data-monitor=amiga] .page .frame .bar .y{background:linear-gradient(#740 0px 2px,#960 2px 4px,#B80 4px 6px,#DA0 6px 8px,#EC2 8px 10px,#FD5 10px 12px,#FE8 12px 14px,#FFB 14px 16px,#FFB 16px 18px,#FE8 18px 20px,#FD5 20px 22px,#EC2 22px 24px,#DA0 24px 26px,#B80 26px 28px,#960 28px 30px,#740 30px 32px)}
+[data-monitor=amiga] .page .frame .bar .end{background:linear-gradient(#035 0px 2px,#057 2px 4px,#079 4px 6px,#09B 6px 8px,#2BD 8px 10px,#5DF 10px 12px,#8EF 12px 14px,#CFF 14px 16px,#CFF 16px 18px,#8EF 18px 20px,#5DF 20px 22px,#2BD 22px 24px,#09B 24px 26px,#079 26px 28px,#057 28px 30px,#035 30px 32px)}
+[data-monitor=amiga] .bar .end{clip-path:polygon(0 0,calc(100% - 10px) 0px,calc(100% - 10px) 2px,calc(100% - 6px) 2px,calc(100% - 6px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 8px,calc(100% - 2px) 8px,calc(100% - 2px) 10px,calc(100% - 0px) 10px,calc(100% - 0px) 12px,calc(100% - 0px) 12px,calc(100% - 0px) 14px,calc(100% - 0px) 14px,calc(100% - 0px) 16px,calc(100% - 0px) 16px,calc(100% - 0px) 18px,calc(100% - 0px) 18px,calc(100% - 0px) 20px,calc(100% - 0px) 20px,calc(100% - 0px) 22px,calc(100% - 2px) 22px,calc(100% - 2px) 24px,calc(100% - 2px) 24px,calc(100% - 2px) 26px,calc(100% - 4px) 26px,calc(100% - 4px) 28px,calc(100% - 6px) 28px,calc(100% - 6px) 30px,calc(100% - 10px) 30px,calc(100% - 10px) 32px,0 32px)}
+[data-monitor=amiga] .fill{background:linear-gradient(90deg,#416 0px 2px,#527 2px 4px,#638 4px 6px,#749 6px 8px,#85A 8px 10px,#96B 10px 12px,#A7B 12px 14px,#B7C 14px 16px,transparent 16px calc(100% - 16px),#B7C calc(100% - 16px) calc(100% - 14px),#A7B calc(100% - 14px) calc(100% - 12px),#96B calc(100% - 12px) calc(100% - 10px),#85A calc(100% - 10px) calc(100% - 8px),#749 calc(100% - 8px) calc(100% - 6px),#638 calc(100% - 6px) calc(100% - 4px),#527 calc(100% - 4px) calc(100% - 2px),#416 calc(100% - 2px) calc(100% - 0px)),linear-gradient(#B4A 0 10%,#A3A 10% 20%,#93A 20% 30%,#939 30% 40%,#839 40% 50%,#739 50% 60%,#639 60% 70%,#539 70% 80%,#538 80% 90%,#438 90% 100%)}
+@container (max-width:760px){
+[data-monitor=amiga] .elbow{clip-path:none;image-rendering:pixelated;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAWCAMAAACMu474AAAAYFBMVEUAAADuZiL/iDOIIgDMVQD/zHf/7qqqMwD/qlUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2ONkWAAAAIHRSTlMA//////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAORL9MUAAACLSURBVHjardFLCsAwCARQk5jP/U/c0XzIoqiFzi7wGDQSXSlObtklbOSmzMnOtqApZSfbKh1INXIsKJ7NzLHobF6OVVrtKF621jGcBWex0py9r1vFkzLbR5FitaC4oHluTCGfBsvc7/O/ZU4h1qUbqyUKYSkOWCqyX7BYMYpDduJgsWKZgj7g8jt+ANujCGzyC0m0AAAAAElFTkSuQmCC) 0 0/88px 44px no-repeat,linear-gradient(90deg,#820 0px 2px,#C50 2px 4px,#E62 4px 6px,#F83 6px 8px,#F83 calc(100% - 8px) calc(100% - 6px),#E62 calc(100% - 6px) calc(100% - 4px),#C50 calc(100% - 4px) calc(100% - 2px),#820 calc(100% - 2px) calc(100% - 0px)) 0 42px/var(--s) calc(100% - 42px) no-repeat,linear-gradient(#F95 0 10%,#F85 10% 20%,#F75 20% 30%,#F66 30% 40%,#E66 40% 50%,#E57 50% 60%,#D58 60% 70%,#D48 70% 80%,#C49 80% 90%,#B4A 90% 100%) 0 42px/var(--s) calc(100% - 42px) no-repeat}
+[data-monitor=amiga] .page .frame .bar i{background:linear-gradient(#820 0px 2px,#C50 2px 4px,#E62 4px 6px,#F83 6px 8px,#FC7 8px 10px,#FEA 10px 12px,#FEA 12px 14px,#FC7 14px 16px,#F83 16px 18px,#E62 18px 20px,#C50 20px 22px,#820 22px 24px)}
+[data-monitor=amiga] .page .frame .bar .o{background:linear-gradient(#424 0px 2px,#648 2px 4px,#85A 4px 6px,#A7C 6px 8px,#DBF 8px 10px,#FDF 10px 12px,#FDF 12px 14px,#DBF 14px 16px,#A7C 16px 18px,#85A 18px 20px,#648 20px 22px,#424 22px 24px)}
+[data-monitor=amiga] .page .frame .bar .y{background:linear-gradient(#740 0px 2px,#B80 2px 4px,#DA0 4px 6px,#EC2 6px 8px,#FE8 8px 10px,#FFB 10px 12px,#FFB 12px 14px,#FE8 14px 16px,#EC2 16px 18px,#DA0 18px 20px,#B80 20px 22px,#740 22px 24px)}
+[data-monitor=amiga] .page .frame .bar .end{background:linear-gradient(#035 0px 2px,#079 2px 4px,#09B 4px 6px,#2BD 6px 8px,#8EF 8px 10px,#CFF 10px 12px,#CFF 12px 14px,#8EF 14px 16px,#2BD 16px 18px,#09B 18px 20px,#079 20px 22px,#035 22px 24px)}
+[data-monitor=amiga] .bar .end{clip-path:polygon(0 0,calc(100% - 8px) 0px,calc(100% - 8px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 6px,calc(100% - 2px) 6px,calc(100% - 2px) 8px,calc(100% - 0px) 8px,calc(100% - 0px) 10px,calc(100% - 0px) 10px,calc(100% - 0px) 12px,calc(100% - 0px) 12px,calc(100% - 0px) 14px,calc(100% - 0px) 14px,calc(100% - 0px) 16px,calc(100% - 2px) 16px,calc(100% - 2px) 18px,calc(100% - 2px) 18px,calc(100% - 2px) 20px,calc(100% - 4px) 20px,calc(100% - 4px) 22px,calc(100% - 8px) 22px,calc(100% - 8px) 24px,0 24px)}
+[data-monitor=amiga] .fill{background:linear-gradient(90deg,#416 0px 2px,#638 2px 4px,#749 4px 6px,#85A 6px 8px,#85A calc(100% - 8px) calc(100% - 6px),#749 calc(100% - 6px) calc(100% - 4px),#638 calc(100% - 4px) calc(100% - 2px),#416 calc(100% - 2px) calc(100% - 0px)),linear-gradient(#B4A 0 10%,#A3A 10% 20%,#93A 20% 30%,#939 30% 40%,#839 40% 50%,#739 50% 60%,#639 60% 70%,#539 70% 80%,#538 80% 90%,#438 90% 100%)}
+}
+[data-monitor=amiga] .art [fill="#15176A"]{fill:#205}
+[data-monitor=amiga] .art [fill="#0D0F4A"]{fill:#103}
+[data-monitor=amiga] .art [fill="#3A40A6"]{fill:#639}
+[data-monitor=amiga] .art [fill="#6A73D6"]{fill:#A4A}
+[data-monitor=amiga] .art [fill="#7FE3F2"]{fill:#6DF}
+[data-monitor=amiga] .art [fill="#A3AEFB"]{fill:#F9A}
+[data-monitor=amiga] .art [fill="#C6CEFF"]{fill:#FED}
+[data-monitor=amiga] .art [fill="#F29A3C"]{fill:#F84}
+[data-monitor=amiga] .art [fill="#FFE76A"]{fill:#FD5}
+[data-monitor=amiga] .art [fill="#5A4A2C"]{fill:#543}
+[data-monitor=amiga] .art [fill="#8A7140"]{fill:#875}
+[data-monitor=amiga] .art [fill="#C0A565"]{fill:#BA8}
+[data-monitor=amiga] .art [fill="#E2CD92"]{fill:#DCA}
+[data-monitor=amiga] .art [fill="#F6EAC2"]{fill:#FEC}
+
+/* Carattere del monitor LCARS (licenza OFL in assets/fonts) */
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/anton-latin-400-normal.woff2) format("woff2"),url(../fonts/anton-latin-400-normal.woff) format("woff")}
+
+/* LCARS: tinte piatte su nero e curve vettoriali, niente pixel.
+   Colori dello stile di Michael Okuda: #FF9900 #FF9933 #FF9966 #FFCC66 #FFCC99 #CC6666 #CC99CC #9999CC #9999FF #99CCFF #664466 */
+[data-monitor=lcars]{--blu:#000;--notte:#000;--testo:#FFCC99;--lavanda:#CC99CC;--giallo:#FFCC66;--arancio:#FF9933;--ciano:#99CCFF;--ombra:#664466;--pixel:"Anton","Arial Narrow",sans-serif;--logo:"Anton","Arial Narrow",sans-serif}
+[data-monitor=lcars] body:not(.spento)::before{background:none}
+[data-monitor=lcars] .page .logo::after{display:none}
+[data-monitor=lcars] .art{display:none}
+
+/* Cornice */
+[data-monitor=lcars] .frame{--r:96px;--q:44px}
+[data-monitor=lcars] .elbow{--c:#CC99CC;clip-path:none;border-radius:var(--r) 0 0 0;background:
+  radial-gradient(circle at 100% 100%,transparent calc(var(--q) - .5px),var(--c) var(--q)) calc(var(--s) - 1px) calc(var(--b) - 1px)/calc(var(--q) + 1px) calc(var(--q) + 1px) no-repeat,
+  linear-gradient(var(--c) 0 0) 0 0/100% var(--b) no-repeat,
+  linear-gradient(var(--c) 0 0) 0 0/var(--s) 100% no-repeat}
+[data-monitor=lcars] .bot .elbow{--c:#FF9966}
+[data-monitor=lcars] .page .frame .bar i{background:#9999CC}
+[data-monitor=lcars] .page .frame .bar .o{background:#FF9900}
+[data-monitor=lcars] .page .frame .bar .y{background:#CC6666}
+[data-monitor=lcars] .page .frame .bar .end{background:#FFCC99;clip-path:none;border-radius:0 99px 99px 0}
+[data-monitor=lcars] .bar b{font-size:calc(var(--b)*.98);line-height:var(--b);letter-spacing:.02em;text-transform:uppercase;color:#FF9900}
+[data-monitor=lcars] .fill{background:linear-gradient(#CC6666 0 12%,#000 12% calc(12% + 6px),#FF9966 calc(12% + 6px) 46%,#000 46% calc(46% + 6px),#9999CC calc(46% + 6px) 58%,#000 58% calc(58% + 6px),#CC99CC calc(58% + 6px))}
+
+/* Menu */
+[data-monitor=lcars] .page .side .menu li a{justify-content:space-between;background:#FF9966;font-size:23px;letter-spacing:.02em;text-transform:uppercase}
+[data-monitor=lcars] .page .side .menu li:nth-child(2) a{background:#9999CC}
+[data-monitor=lcars] .page .side .menu li:nth-child(3) a{background:#CC99CC}
+[data-monitor=lcars] .page .side .menu li:nth-child(4) a{background:#99CCFF}
+[data-monitor=lcars] .page .side .menu li a:is([aria-current],:hover){background:#FFCC66}
+[data-monitor=lcars] .menu li a::before{font-size:15px;content:"47-01" / ""}
+[data-monitor=lcars] .menu li:nth-child(2) a::before{content:"47-02" / ""}
+[data-monitor=lcars] .menu li:nth-child(3) a::before{content:"47-03" / ""}
+[data-monitor=lcars] .menu li:nth-child(4) a::before{content:"47-04" / ""}
+
+/* Titoli */
+[data-monitor=lcars] :is(.logo,.page h1,.page h2,.page h3,.date,.info dt,.anno a,.anno time,.pager,.commenta,.near a,.badges){text-transform:uppercase;letter-spacing:.015em}
+[data-monitor=lcars] .near small{text-transform:none;letter-spacing:0}
+[data-monitor=lcars] .logo{font-size:76px;line-height:1.05;color:#FF9900}
+[data-monitor=lcars] .logo span{color:#FFCC99}
+[data-monitor=lcars] .small .logo{font-size:38px}
+[data-monitor=lcars] .head{flex-wrap:nowrap;align-items:center;gap:10px;margin-bottom:18px}
+[data-monitor=lcars] .head::before,[data-monitor=lcars] .head::after{content:"";height:28px;background:#9999CC}
+[data-monitor=lcars] .head::before{flex:0 0 30px;border-radius:99px 0 0 99px;background:#FF9900}
+[data-monitor=lcars] .head::after{flex:1;border-radius:0 99px 99px 0}
+[data-monitor=lcars] .head h2{font-size:36px;line-height:1;color:#FF9900}
+[data-monitor=lcars] :is(.post,.title,.anno li,.text .footnotes){background-image:linear-gradient(90deg,#CC6666 0 132px,transparent 132px 138px,#CC99CC 138px 70%,transparent 70% calc(70% + 6px),#9999CC calc(70% + 6px));background-size:100% 3px}
+[data-monitor=lcars] .text hr{height:3px;background:#CC99CC}
+[data-monitor=lcars] .date{font-size:22px;color:#CC99CC}
+[data-monitor=lcars] .date b{font-size:60px;line-height:1;margin-bottom:2px;color:#FF9966}
+[data-monitor=lcars] .post h3{font-size:30px;line-height:1.15}
+[data-monitor=lcars] .page .post h3 a{color:#99CCFF}
+[data-monitor=lcars] .title h1{font-size:60px;line-height:1.1;color:#FF9900}
+[data-monitor=lcars] .text h1{font-size:38px}
+[data-monitor=lcars] .text h2,[data-monitor=lcars] .anno h2{font-size:33px;line-height:1.15;color:#FF9933}
+[data-monitor=lcars] .text h3{font-size:26px;line-height:1.15}
+[data-monitor=lcars] .info dt{font-size:22px}
+[data-monitor=lcars] .page .anno a{font-size:25px}
+[data-monitor=lcars] .anno time{font-size:21px}
+[data-monitor=lcars] .text blockquote{border-radius:0 28px 28px 0;font-size:25px;line-height:1.3}
+[data-monitor=lcars] .text pre,[data-monitor=lcars] .text .nota{border:2px solid #664466;border-left:14px solid #FF9966;border-radius:18px 0 0 18px}
+
+/* Pulsanti a pillola */
+[data-monitor=lcars] .pager :is(a,span),[data-monitor=lcars] .page .commenta a{font-size:21px;padding-inline:26px}
+[data-monitor=lcars] .pager span{padding-inline:12px 0}
+[data-monitor=lcars] .page .pager a,[data-monitor=lcars] .page .commenta a{border-radius:99px;background:#FF9966}
+[data-monitor=lcars] .page .near a{padding-inline:30px;border-radius:40px 0 0 40px;font-size:22px;line-height:1.25;background:#9999CC}
+[data-monitor=lcars] .page .near a+a{border-radius:0 40px 40px 0;background:#CC99CC}
+[data-monitor=lcars] .page :is(.pager,.commenta,.near) a:hover{background:#FFCC66}
+[data-monitor=lcars] .badges li:not(.scelta),[data-monitor=lcars] .badges button{height:44px;padding:0 20px;border:0;border-radius:99px;font-size:18px;letter-spacing:.02em;text-transform:uppercase;color:#000;background:#9999CC}
+[data-monitor=lcars] .badges button{background:#FF9900}
+[data-monitor=lcars] .badges button:hover{background:#FFCC66}
+[data-monitor=lcars] .badges .scelta+li+li{background:#CC6666}
+
+/* Schermo dei sensori, disegnato da lcars.js al posto del computer */
+.sensori{display:none}
+[data-monitor=lcars] .sensori{display:block;flex:0 1 560px}
+.sensori canvas{display:block;width:100%;aspect-ratio:2/1;background:#000;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+@container (max-width:980px){
+  [data-monitor=lcars] .logo{font-size:56px}
+  [data-monitor=lcars] .cap:not(.small) .mast{flex-wrap:wrap}
+  [data-monitor=lcars] .sensori{flex:1 1 100%}
+}
+@container (max-width:760px){
+  [data-monitor=lcars] .frame{--r:38px;--q:20px}
+  [data-monitor=lcars] .logo{font-size:50px}
+  [data-monitor=lcars] .small .logo{font-size:32px}
+  [data-monitor=lcars] .tag{margin-top:2px}
+  [data-monitor=lcars] .sensori canvas{aspect-ratio:5/4}
+  [data-monitor=lcars] .page .side .menu li a{font-size:20px;align-items:center;padding-inline:12px}
+  [data-monitor=lcars] .menu li a::before{font-size:12px}
+  [data-monitor=lcars] .head h2{font-size:30px}
+  [data-monitor=lcars] .date{font-size:20px}
+  [data-monitor=lcars] .date b{font-size:44px}
+  [data-monitor=lcars] .post h3{font-size:27px}
+  [data-monitor=lcars] .title h1{font-size:44px}
+  [data-monitor=lcars] :is(.post,.title,.anno li,.text .footnotes){background-image:linear-gradient(90deg,#CC6666 0 60px,transparent 60px 66px,#CC99CC 66px 75%,transparent 75% calc(75% + 6px),#9999CC calc(75% + 6px))}
+  [data-monitor=lcars] .page .near a,[data-monitor=lcars] .page .near a+a{border-radius:28px}
+  [data-monitor=lcars] .badges li:not(.scelta),[data-monitor=lcars] .badges button{font-size:16px;padding:0 16px}
+}
+@media print{.sensori{display:none!important}}
+
+/* La 404 tiene il suo carattere anche con LCARS (e non scarica Anton) */
+.spento{--pixel:"Jersey 10",Verdana,sans-serif}
+/* In stampa niente barre colorate accanto ai titoli LCARS */
+@media print{.head::before,.head::after{display:none!important}}

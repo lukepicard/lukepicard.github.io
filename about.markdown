@@ -25,3 +25,5 @@ Potenzialmente si potrebbe non installare nulla in locale e vedere il risultato 
 ## Aggiornamento di fine 2026
 
 Visto che siamo nel 2026 l'intero aspetto grafico è stato riprogettato molto velocemente con l'aiuto di Claude e Claude Code per la riscrittura effettiva. Claude, la parte chat, ha abbozzato un mockup con l'idea di replicare un'interfaccia [LCARS](https://en.wikipedia.org/wiki/LCARS) ma con lo stile grafico derivato un po' dagli home computer [Commodore](https://en.wikipedia.org/wiki/Commodore_64#/media/File:C64_startup_animiert.gif). Ha inoltre preparato l'icona del computer animata. Dopo ha preparato un prompt per Code per assemblare il tutto. Il codice generato è identificabile dalle varie PR all'interno del mio [repository pubblico](https://github.com/lukepicard/lukepicard.github.io) associato a questo blog.
+
+E se il look da Commodore non fa per voi, sappiate che non è l’unico: provate a curiosare tra i bottoncini in fondo alla pagina.
