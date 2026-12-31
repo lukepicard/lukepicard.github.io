@@ -1,0 +1,54 @@
+---
+layout: post
+title: "AI and I"
+date: 2026-12-31 09:00:00 +0100
+tags: ai ricordi post-seri
+description: "Riguardando al 2026, come ho usato e abusato dell'AI, tra entusiasmo e paure"
+mastodon: true
+---
+
+![Un androide argentato dallo sguardo gentile accanto a un uomo in giacca e cravatta, dal film L'uomo bicentenario](/assets/2026-12-31/uomo_bicentenario.jpg){: width="400"}
+
+*Ho sempre questa idea romantica degli androidi gentili, piuttosto che quelli di Terminator o Matrix. ("L'uomo bicentenario", Chris Columbus, 1999. Immagine dei rispettivi titolari.)*
+
+Lo confesso.
+
+Anche io ho fatto un po' di AI Slop. AI Slop è quell'uso un po' inefficace delle AI generative, soprattutto per creare immagini. Ma ho una scusante, l'ho usata per lo più per volantini di compleanno o biglietti di auguri, più raramente per creare "meme" locali, giusto distribuiti all'interno dell'entourage di colleghi o familiari. 
+
+Brevissimamente furono ChatGPT e Sora. Poi passai a Gemini, anche lui capace di generare immagini ma anche veloce per aiutarmi sia nel lavoro che per aspetti più personali. Ho iniziato a usarlo per organizzare vacanze e tante, tantissime volte, per ricette. Più o meno ispirate, più o meno riuscite. In generale, da quel momento in poi, ha iniziato ad essere raro aprire prima giallozafferano.it rispetto ad una discussione con Gemini. 
+
+Infine mi incuriosii di Claude. Ricordo la mia prima discussione con lui, rispetto ad un concetto lavorativo - relativo ai dati e all'anonimizzazione - che volevo applicare ma di cui non conoscevo bene gli aspetti. Lui mi tirò fuori un papiro di teoria con una presentazione per farmi capire il concetto e come poterlo applicare al caso reale di cui avevo bisogno. Ecco, lì rimasi abbastanza folgorato. Non era come Gemini, discorsivo, elaborava dei testi ma non andava oltre. Claude mi dimostrò per la prima volta cosa potesse fare uno strumento del genere. 
+
+Quindi parallelamente lo usai sempre per aiutarmi ad organizzare il lavoro e ottimizzare certi aspetti e ne abusai sempre per le cose di prima: viaggi, ricette, howto casalinghi, idee "pazze" (c'è una discussione che era partita per capire secondo lui cosa non andasse della politica italiana; uscimmo con un programma politico utopistico progressista, un'altra per capire se si potesse creare una rete di router intelligenti per avere un datacenter distribuito in modo da elaborare token AI).
+
+Ma avevo solo grattato la superficie. Nonostante il grande aiuto che mi poteva dare sul lavoro su certi aspetti, non l'avevo visto ancora all'opera *seriamente*. Ora mi spiego.
+
+Sono sempre stato appassionato di informatica. Lo dice la grafica del mio blog, i primi contatti li feci su un home computer progettato negli anni '80, un Commodore 128. Poi studiai informatica, poi iniziai a lavorare in informatica. Passione, hobby e realizzazione professionale sono sempre abbastanza coincisi. Come la mia passione per la programmazione, anche se non ho mai raggiunto quel livello tale da essere definito un Programmatore con la P maiuscola. Il mio rapporto era più come vedere un idolo irraggiungibile con delle mie piccole offerte che potevo dare con le mie capacità.
+
+Per capacità intendo le piccole cose che sono riuscito a fare in autonomia da ragazzo: un sito personale, un blog, un sito per una associazione di medici. Mi impegnavo, ma era faticoso, anche se gratificante. Giorni e giorni spesi per studiare o copiare da html.it per cercare di arrivare a qualcosa che funzionasse.
+
+Fast-forward al 2026.
+
+Iniziò a balenarmi un pensiero. C'è questo piccolo sito dell'associazione medica che va avanti ormai da vent'anni. Stessa grafica, stesse funzioni, stesso codice. Ma l'hosting comincia a dire "ocio, che questa versione ormai era già vetusta quando hai generato figlia_1". Ma la mia esperienza cominciava a bussare dicendomi "GDPR! GDPR! GDPR!". Va bene, chiaro. 
+
+>Senti Claude, ma tu che sai fare? Ah, devo rivolgermi a Code? Ma non sei sempre tu? Mi *aiuti*?
+
+Ecco, parafrasando è andata un po' così. Chat ha iniziato a sorprendermi un'altra volta. Mi ha creato mockup interattivi, mi ha rigenerato loghi, palette, studiato font. Poi era arrivato il momento. Riapro GitHub, aperto anche quello anni fa ma mai mai mai usato per qualcosa. E poi ho aperto Code. Chat mi diceva come interrogarlo, io dicevo a Chat cosa volevo e poi passavo l'input a Code.
+
+…
+
+C'è una puntata di Peppa Pig dove va in uno studio televisivo e chiede spiegazioni su come funzionano le trasmissioni dallo studio verso le televisioni. Lì iniziano a spiegarle tecnicamente come funziona e lei sintetizza "È una specie di magia?" "Sì Peppa, è una specie di magia"
+
+…
+
+Eccomi, è stato in quel momento, quando Code ha scritto sul mio GitHub il codice revisionato che mi sono sentito Peppa Pig. Non era più una discussione basata sulla statistica delle parole più frequenti da utilizzare per generare una risposta rispetto alla domanda, era del codice. Del codice che potevo vedere, testare, eseguire su un vero server. Che mi dava un output bello, ragionato, concordato. Da sistemare sì, ma funzionante. Da quel momento in poi c'ero io che chiedevo correzioni, evolutive, raffinamenti. Dall'altra parte era come avere due persone: un architetto e uno sviluppatore.
+
+Parallelamente all'entusiasmo mi rendevo conto di averne anche timore. Ero certo che la cosa funzionasse, perché potevo provarlo, potevo interagire col risultato tramite un browser. Ma dentro mi sentivo ancora quel ragazzo che faceva il sito personale conoscendo due istruzioni di PHP, non sono aggiornato. Capisco, ma mi ci vuole tempo. Solo che lui corre. Corre con le mie idee, non sta al passo con le mie conoscenze. Anzi, viceversa, sono io che non sto al passo con le sue conoscenze. Quindi ti fidi. 
+
+Magari la morale non è smettere di usarla. Non è neanche affidarsi completamente, o diventare adoratori sotto ad un dio. Perché comunque se chiedi, lui spiega. Non va come un treno perché lo fa da solo, ma solo perché "imboccato" da me a fare altro. Quindi non è lui che deve rallentare. Sono io. Sono io che magari in certi passi devo pretendere, da me stesso, di frenare e chiedere spiegazioni. Esempi. Per capirne un po' di più. E cercare un raffronto magari su un'altra fonte che non sia lui ma un manuale, un sito ufficiale o perché no, te lo ricordi stackoverflow?
+
+È un proposito per il 2027? Per il 2028? Può darsi, perché sarà sempre più pervasiva. Sia per desiderio che per "imposizione" (ormai chiunque offre AI). Ma l'importante è vederlo come un collaboratore. Magari un po' più esperto di te, come lo è un esperto di dominio, ma non come qualcuno che "guidi" le tue azioni e le tue passioni.
+
+Un amico, con cui dialogare, che è possibile contestare, di cui puoi, anche, dubitare.
+
+Buon anno 🖖
