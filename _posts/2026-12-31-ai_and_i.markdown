@@ -5,6 +5,7 @@ date: 2026-12-31 09:00:00 +0100
 tags: ai ricordi post-seri
 description: "Riguardando al 2026, come ho usato e abusato dell'AI, tra entusiasmo e paure"
 mastodon: true
+mastodon_url: https://livellosegreto.it/@lucapicard/117880332071634227
 ---
 
 ![Un androide argentato dallo sguardo gentile accanto a un uomo in giacca e cravatta, dal film L'uomo bicentenario](/assets/2026-12-31/uomo_bicentenario.jpg){: width="400"}
