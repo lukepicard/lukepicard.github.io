@@ -1,7 +1,7 @@
 # Luke (B)Log: appunti per riprendere il lavoro
 
 Blog personale di Luca, in italiano. Jekyll su GitHub Pages, https://lukepicard.github.io.
-Aggiornato al 30 dicembre 2026.
+Aggiornato al 31 dicembre 2026.
 
 ## Come si lavora
 
@@ -136,4 +136,4 @@ bundle exec jekyll serve
 
 ## Ancora aperto
 
-- Primo annuncio vero su Mastodon: controllare action, pulsante sull'articolo e commit su `main`.
+- Niente per ora.
